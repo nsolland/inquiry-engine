@@ -38,3 +38,5 @@ Compare against a single-agent baseline with matched compute budgets; measure no
 ## Research evidence
 
 [Simulation ablation pilot results](research/simulation-ablation/RESULTS.md): prospective synthetic comparisons, full raw records, null and failure outcomes. No efficacy claim.
+
+- [Sequential dynamic simulation experiments and raw results](research/dynamic-simulation/RESULTS.md) — four exploratory cohorts, including failure records.

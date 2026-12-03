@@ -1,0 +1,991 @@
+{
+  "schemaVersion": "simulation-dynamic-pilot.v1",
+  "model": "tencent/hy4-flash",
+  "protocolDigest": "70585e5c7dbb99e11261c5c5f9068fd6be83ecd368c5b10b7c7eef96ed3586b2",
+  "casesDigest": "99f196120799a6875c78691cc173dc51e734d8878f2fa69072fc7b3d4faf1914",
+  "controls": [
+    {
+      "caseId": "w1",
+      "balanced": {
+        "caseId": "w1",
+        "choices": [
+          "balanced",
+          "balanced",
+          "balanced",
+          "balanced"
+        ],
+        "state": {
+          "t": 48,
+          "health": 0,
+          "storage": 0,
+          "backlog": 60,
+          "budget": 98,
+          "pending": 0,
+          "cost": 1893.7545499313394,
+          "shortfall": 203.21854457567835,
+          "spent": 72,
+          "repairCount": 0
+        },
+        "objective": 2060.754549931339,
+        "simulatorSteps": 0
+      },
+      "greedy": {
+        "caseId": "w1",
+        "choices": [
+          "repair",
+          "repair",
+          "defer",
+          "boost"
+        ],
+        "state": {
+          "t": 48,
+          "health": 46.59246517572185,
+          "storage": 0,
+          "backlog": 7.184926861722193,
+          "budget": 38,
+          "pending": 0,
+          "cost": 685.7080126466341,
+          "shortfall": 60.010068694745506,
+          "spent": 132,
+          "repairCount": 3
+        },
+        "objective": 730.7705035585758,
+        "simulatorSteps": 10752
+      },
+      "hindsight": {
+        "objective": 603.3971479288472,
+        "choices": [
+          "defer",
+          "boost",
+          "repair",
+          "protect"
+        ],
+        "enumerated": 4096
+      }
+    },
+    {
+      "caseId": "w2",
+      "balanced": {
+        "caseId": "w2",
+        "choices": [
+          "balanced",
+          "balanced",
+          "balanced",
+          "balanced"
+        ],
+        "state": {
+          "t": 48,
+          "health": 82.56590437051527,
+          "storage": 0,
+          "backlog": 20.602758584252754,
+          "budget": 63,
+          "pending": 0,
+          "cost": 388.7506827189158,
+          "shortfall": 43.74432370894815,
+          "spent": 72,
+          "repairCount": 0
+        },
+        "objective": 448.058133357741,
+        "simulatorSteps": 0
+      },
+      "greedy": {
+        "caseId": "w2",
+        "choices": [
+          "repair",
+          "boost",
+          "defer",
+          "boost"
+        ],
+        "state": {
+          "t": 48,
+          "health": 93.92100657106691,
+          "storage": 0,
+          "backlog": 6.241316972728512,
+          "budget": 21,
+          "pending": 0,
+          "cost": 398.0282059503952,
+          "shortfall": 40.60074662191177,
+          "spent": 114,
+          "repairCount": 1
+        },
+        "objective": 424.6384875959788,
+        "simulatorSteps": 10752
+      },
+      "hindsight": {
+        "objective": 243.62777965812873,
+        "choices": [
+          "boost",
+          "charge",
+          "ration",
+          "boost"
+        ],
+        "enumerated": 4096
+      }
+    },
+    {
+      "caseId": "w3",
+      "balanced": {
+        "caseId": "w3",
+        "choices": [
+          "balanced",
+          "balanced",
+          "balanced",
+          "balanced"
+        ],
+        "state": {
+          "t": 48,
+          "health": 64.73243208262959,
+          "storage": 0,
+          "backlog": 60,
+          "budget": 188,
+          "pending": 0,
+          "cost": 1385.7891173189473,
+          "shortfall": 170.79274121881662,
+          "spent": 72,
+          "repairCount": 0
+        },
+        "objective": 1530.132766090027,
+        "simulatorSteps": 0
+      },
+      "greedy": {
+        "caseId": "w3",
+        "choices": [
+          "repair",
+          "boost",
+          "repair",
+          "boost"
+        ],
+        "state": {
+          "t": 48,
+          "health": 82.59512746789144,
+          "storage": 0,
+          "backlog": 60,
+          "budget": 128,
+          "pending": 0,
+          "cost": 1226.6776073296044,
+          "shortfall": 135.6459540924335,
+          "spent": 132,
+          "repairCount": 2
+        },
+        "objective": 1364.7693127158423,
+        "simulatorSteps": 10752
+      },
+      "hindsight": {
+        "objective": 1100.3924634145917,
+        "choices": [
+          "boost",
+          "repair",
+          "boost",
+          "boost"
+        ],
+        "enumerated": 4096
+      }
+    },
+    {
+      "caseId": "w4",
+      "balanced": {
+        "caseId": "w4",
+        "choices": [
+          "balanced",
+          "balanced",
+          "balanced",
+          "balanced"
+        ],
+        "state": {
+          "t": 48,
+          "health": 0,
+          "storage": 0,
+          "backlog": 60,
+          "budget": 48,
+          "pending": 0,
+          "cost": 2403.8094155785966,
+          "shortfall": 312.12131149015005,
+          "spent": 72,
+          "repairCount": 0
+        },
+        "objective": 2570.8094155785966,
+        "simulatorSteps": 0
+      },
+      "greedy": {
+        "caseId": "w4",
+        "choices": [
+          "repair",
+          "repair",
+          "defer",
+          "balanced"
+        ],
+        "state": {
+          "t": 48,
+          "health": 77.15560006264221,
+          "storage": 0,
+          "backlog": 60,
+          "budget": 3,
+          "pending": 0,
+          "cost": 1337.5043037173598,
+          "shortfall": 162.14133714774826,
+          "spent": 117,
+          "repairCount": 3
+        },
+        "objective": 1477.499843695435,
+        "simulatorSteps": 10752
+      },
+      "hindsight": {
+        "objective": 1453.4349231075541,
+        "choices": [
+          "repair",
+          "repair",
+          "balanced",
+          "boost"
+        ],
+        "enumerated": 4096
+      }
+    }
+  ],
+  "rows": [
+    {
+      "caseId": "w1",
+      "mode": "direct",
+      "choices": [],
+      "completed": false,
+      "objective": null,
+      "state": {
+        "t": 0,
+        "health": 76,
+        "storage": 20,
+        "backlog": 0,
+        "budget": 170,
+        "pending": 0,
+        "cost": 0,
+        "shortfall": 0,
+        "spent": 0,
+        "repairCount": 0
+      },
+      "failure": "Error: Truncated output",
+      "simulatorSteps": 0,
+      "usage": [
+        {
+          "prompt_tokens": 628,
+          "completion_tokens": 8192,
+          "total_tokens": 8820,
+          "prompt_tokens_details": {
+            "cached_tokens": 256,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 8192,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          },
+          "cost": 0.00232876,
+          "cost_details": {
+            "source": "openrouter_list",
+            "floor_applied": false,
+            "rate_source": "openrouter_catalog"
+          }
+        }
+      ],
+      "regret": null
+    },
+    {
+      "caseId": "w1",
+      "mode": "verbal",
+      "choices": [],
+      "completed": false,
+      "objective": null,
+      "state": {
+        "t": 0,
+        "health": 76,
+        "storage": 20,
+        "backlog": 0,
+        "budget": 170,
+        "pending": 0,
+        "cost": 0,
+        "shortfall": 0,
+        "spent": 0,
+        "repairCount": 0
+      },
+      "failure": "Error: Truncated output",
+      "simulatorSteps": 0,
+      "usage": [
+        {
+          "prompt_tokens": 635,
+          "completion_tokens": 8192,
+          "total_tokens": 8827,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 7363,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          },
+          "cost": 0.002346402,
+          "cost_details": {
+            "source": "openrouter_list",
+            "floor_applied": false,
+            "rate_source": "openrouter_catalog"
+          }
+        }
+      ],
+      "regret": null
+    },
+    {
+      "caseId": "w1",
+      "mode": "executable",
+      "choices": [
+        "repair",
+        "repair",
+        "defer",
+        "boost"
+      ],
+      "completed": true,
+      "objective": 730.7705035585758,
+      "state": {
+        "t": 48,
+        "health": 46.59246517572185,
+        "storage": 0,
+        "backlog": 7.184926861722193,
+        "budget": 38,
+        "pending": 0,
+        "cost": 685.7080126466341,
+        "shortfall": 60.010068694745506,
+        "spent": 132,
+        "repairCount": 3
+      },
+      "failure": null,
+      "simulatorSteps": 10752,
+      "usage": [
+        {
+          "prompt_tokens": 881,
+          "completion_tokens": 382,
+          "total_tokens": 1263,
+          "prompt_tokens_details": {
+            "cached_tokens": 512,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 374,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          },
+          "cost": 0.000134708,
+          "cost_details": {
+            "source": "openrouter_list",
+            "floor_applied": false,
+            "rate_source": "openrouter_catalog"
+          }
+        },
+        {
+          "prompt_tokens": 1277,
+          "completion_tokens": 234,
+          "total_tokens": 1511,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 226,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          },
+          "cost": 0.000155144,
+          "cost_details": {
+            "source": "openrouter_list",
+            "floor_applied": false,
+            "rate_source": "openrouter_catalog"
+          }
+        },
+        {
+          "prompt_tokens": 1279,
+          "completion_tokens": 1984,
+          "total_tokens": 3263,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1969,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          },
+          "cost": 0.000647034,
+          "cost_details": {
+            "source": "openrouter_list",
+            "floor_applied": false,
+            "rate_source": "openrouter_catalog"
+          }
+        },
+        {
+          "prompt_tokens": 1277,
+          "completion_tokens": 419,
+          "total_tokens": 1696,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 412,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          },
+          "cost": 0.000207129,
+          "cost_details": {
+            "source": "openrouter_list",
+            "floor_applied": false,
+            "rate_source": "openrouter_catalog"
+          }
+        }
+      ],
+      "regret": 127.37335562972862
+    },
+    {
+      "caseId": "w2",
+      "mode": "verbal",
+      "choices": [],
+      "completed": false,
+      "objective": null,
+      "state": {
+        "t": 0,
+        "health": 96,
+        "storage": 26,
+        "backlog": 0,
+        "budget": 135,
+        "pending": 0,
+        "cost": 0,
+        "shortfall": 0,
+        "spent": 0,
+        "repairCount": 0
+      },
+      "failure": "Error: Truncated output",
+      "simulatorSteps": 0,
+      "usage": [
+        {
+          "prompt_tokens": 635,
+          "completion_tokens": 8192,
+          "total_tokens": 8827,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 8192,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          },
+          "cost": 0.002346402,
+          "cost_details": {
+            "source": "openrouter_list",
+            "floor_applied": false,
+            "rate_source": "openrouter_catalog"
+          }
+        }
+      ],
+      "regret": null
+    },
+    {
+      "caseId": "w2",
+      "mode": "executable",
+      "choices": [],
+      "completed": false,
+      "objective": null,
+      "state": {
+        "t": 0,
+        "health": 96,
+        "storage": 26,
+        "backlog": 0,
+        "budget": 135,
+        "pending": 0,
+        "cost": 0,
+        "shortfall": 0,
+        "spent": 0,
+        "repairCount": 0
+      },
+      "failure": "TimeoutError: The operation was aborted due to timeout",
+      "simulatorSteps": 3072,
+      "usage": [
+        null
+      ],
+      "regret": null
+    },
+    {
+      "caseId": "w2",
+      "mode": "direct",
+      "choices": [],
+      "completed": false,
+      "objective": null,
+      "state": {
+        "t": 0,
+        "health": 96,
+        "storage": 26,
+        "backlog": 0,
+        "budget": 135,
+        "pending": 0,
+        "cost": 0,
+        "shortfall": 0,
+        "spent": 0,
+        "repairCount": 0
+      },
+      "failure": "Error: Truncated output",
+      "simulatorSteps": 0,
+      "usage": [
+        {
+          "prompt_tokens": 628,
+          "completion_tokens": 8192,
+          "total_tokens": 8820,
+          "prompt_tokens_details": {
+            "cached_tokens": 512,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 8192,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          },
+          "cost": 0.002311608,
+          "cost_details": {
+            "source": "openrouter_list",
+            "floor_applied": false,
+            "rate_source": "openrouter_catalog"
+          }
+        }
+      ],
+      "regret": null
+    },
+    {
+      "caseId": "w3",
+      "mode": "executable",
+      "choices": [
+        "repair",
+        "boost",
+        "repair",
+        "boost"
+      ],
+      "completed": true,
+      "objective": 1364.7693127158423,
+      "state": {
+        "t": 48,
+        "health": 82.59512746789144,
+        "storage": 0,
+        "backlog": 60,
+        "budget": 128,
+        "pending": 0,
+        "cost": 1226.6776073296044,
+        "shortfall": 135.6459540924335,
+        "spent": 132,
+        "repairCount": 2
+      },
+      "failure": null,
+      "simulatorSteps": 10752,
+      "usage": [
+        {
+          "prompt_tokens": 876,
+          "completion_tokens": 1250,
+          "total_tokens": 2126,
+          "prompt_tokens_details": {
+            "cached_tokens": 256,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1242,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          },
+          "cost": 0.000395418,
+          "cost_details": {
+            "source": "openrouter_list",
+            "floor_applied": false,
+            "rate_source": "openrouter_catalog"
+          }
+        },
+        {
+          "prompt_tokens": 1264,
+          "completion_tokens": 246,
+          "total_tokens": 1510,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 239,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          },
+          "cost": 0.000157606,
+          "cost_details": {
+            "source": "openrouter_list",
+            "floor_applied": false,
+            "rate_source": "openrouter_catalog"
+          }
+        },
+        {
+          "prompt_tokens": 1272,
+          "completion_tokens": 2796,
+          "total_tokens": 4068,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 2788,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          },
+          "cost": 0.000874716,
+          "cost_details": {
+            "source": "openrouter_list",
+            "floor_applied": false,
+            "rate_source": "openrouter_catalog"
+          }
+        },
+        {
+          "prompt_tokens": 1273,
+          "completion_tokens": 638,
+          "total_tokens": 1911,
+          "prompt_tokens_details": {
+            "cached_tokens": 256,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 631,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          },
+          "cost": 0.000251236,
+          "cost_details": {
+            "source": "openrouter_list",
+            "floor_applied": false,
+            "rate_source": "openrouter_catalog"
+          }
+        }
+      ],
+      "regret": 264.37684930125056
+    },
+    {
+      "caseId": "w3",
+      "mode": "direct",
+      "choices": [],
+      "completed": false,
+      "objective": null,
+      "state": {
+        "t": 0,
+        "health": 95,
+        "storage": 12,
+        "backlog": 0,
+        "budget": 260,
+        "pending": 0,
+        "cost": 0,
+        "shortfall": 0,
+        "spent": 0,
+        "repairCount": 0
+      },
+      "failure": "Error: Truncated output",
+      "simulatorSteps": 0,
+      "usage": [
+        {
+          "prompt_tokens": 628,
+          "completion_tokens": 8192,
+          "total_tokens": 8820,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 8192,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          },
+          "cost": 0.002345912,
+          "cost_details": {
+            "source": "openrouter_list",
+            "floor_applied": false,
+            "rate_source": "openrouter_catalog"
+          }
+        }
+      ],
+      "regret": null
+    },
+    {
+      "caseId": "w3",
+      "mode": "verbal",
+      "choices": [],
+      "completed": false,
+      "objective": null,
+      "state": {
+        "t": 0,
+        "health": 95,
+        "storage": 12,
+        "backlog": 0,
+        "budget": 260,
+        "pending": 0,
+        "cost": 0,
+        "shortfall": 0,
+        "spent": 0,
+        "repairCount": 0
+      },
+      "failure": "Error: Truncated output",
+      "simulatorSteps": 0,
+      "usage": [
+        {
+          "prompt_tokens": 635,
+          "completion_tokens": 8192,
+          "total_tokens": 8827,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 8192,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          },
+          "cost": 0.002346402,
+          "cost_details": {
+            "source": "openrouter_list",
+            "floor_applied": false,
+            "rate_source": "openrouter_catalog"
+          }
+        }
+      ],
+      "regret": null
+    },
+    {
+      "caseId": "w4",
+      "mode": "direct",
+      "choices": [],
+      "completed": false,
+      "objective": null,
+      "state": {
+        "t": 0,
+        "health": 58,
+        "storage": 10,
+        "backlog": 0,
+        "budget": 120,
+        "pending": 0,
+        "cost": 0,
+        "shortfall": 0,
+        "spent": 0,
+        "repairCount": 0
+      },
+      "failure": "Error: Truncated output",
+      "simulatorSteps": 0,
+      "usage": [
+        {
+          "prompt_tokens": 628,
+          "completion_tokens": 8192,
+          "total_tokens": 8820,
+          "prompt_tokens_details": {
+            "cached_tokens": 256,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 8192,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          },
+          "cost": 0.00232876,
+          "cost_details": {
+            "source": "openrouter_list",
+            "floor_applied": false,
+            "rate_source": "openrouter_catalog"
+          }
+        }
+      ],
+      "regret": null
+    },
+    {
+      "caseId": "w4",
+      "mode": "verbal",
+      "choices": [],
+      "completed": false,
+      "objective": null,
+      "state": {
+        "t": 0,
+        "health": 58,
+        "storage": 10,
+        "backlog": 0,
+        "budget": 120,
+        "pending": 0,
+        "cost": 0,
+        "shortfall": 0,
+        "spent": 0,
+        "repairCount": 0
+      },
+      "failure": "TimeoutError: The operation was aborted due to timeout",
+      "simulatorSteps": 0,
+      "usage": [
+        null
+      ],
+      "regret": null
+    },
+    {
+      "caseId": "w4",
+      "mode": "executable",
+      "choices": [
+        "repair",
+        "repair",
+        "defer",
+        "balanced"
+      ],
+      "completed": true,
+      "objective": 1477.499843695435,
+      "state": {
+        "t": 48,
+        "health": 77.15560006264221,
+        "storage": 0,
+        "backlog": 60,
+        "budget": 3,
+        "pending": 0,
+        "cost": 1337.5043037173598,
+        "shortfall": 162.14133714774826,
+        "spent": 117,
+        "repairCount": 3
+      },
+      "failure": null,
+      "simulatorSteps": 10752,
+      "usage": [
+        {
+          "prompt_tokens": 888,
+          "completion_tokens": 342,
+          "total_tokens": 1230,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 334,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          },
+          "cost": 0.000158262,
+          "cost_details": {
+            "source": "openrouter_list",
+            "floor_applied": false,
+            "rate_source": "openrouter_catalog"
+          }
+        },
+        {
+          "prompt_tokens": 1279,
+          "completion_tokens": 1468,
+          "total_tokens": 2747,
+          "prompt_tokens_details": {
+            "cached_tokens": 256,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1460,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          },
+          "cost": 0.000484886,
+          "cost_details": {
+            "source": "openrouter_list",
+            "floor_applied": false,
+            "rate_source": "openrouter_catalog"
+          }
+        },
+        {
+          "prompt_tokens": 1271,
+          "completion_tokens": 3924,
+          "total_tokens": 5195,
+          "prompt_tokens_details": {
+            "cached_tokens": 256,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 3917,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          },
+          "cost": 0.001174462,
+          "cost_details": {
+            "source": "openrouter_list",
+            "floor_applied": false,
+            "rate_source": "openrouter_catalog"
+          }
+        },
+        {
+          "prompt_tokens": 1281,
+          "completion_tokens": 265,
+          "total_tokens": 1546,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 258,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          },
+          "cost": 0.000164135,
+          "cost_details": {
+            "source": "openrouter_list",
+            "floor_applied": false,
+            "rate_source": "openrouter_catalog"
+          }
+        }
+      ],
+      "regret": 24.064920587880806
+    }
+  ],
+  "contrasts": [
+    {
+      "a": "executable",
+      "b": "direct",
+      "paired": [],
+      "meanDelta": null
+    },
+    {
+      "a": "verbal",
+      "b": "direct",
+      "paired": [],
+      "meanDelta": null
+    },
+    {
+      "a": "executable",
+      "b": "verbal",
+      "paired": [],
+      "meanDelta": null
+    }
+  ],
+  "claim": "EXPLORATORY_SYNTHETIC_PILOT",
+  "receiptDigest": "74794177f9f5db1a997cebe7ff66688238e88d7eef9b8223104e6544297048ea"
+}
