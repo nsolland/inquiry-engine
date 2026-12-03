@@ -1,1 +1,17 @@
-{"name":"inquiry-engine","version":"0.1.0","type":"module","license":"MIT","private":true,"engines":{"node":">=22"},"bin":{"inquiry":"./cli.mjs"},"scripts":{"test":"node --test"}}
+{
+  "name": "inquiry-engine",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "inquiry": "./cli.mjs",
+    "inquiry-discover": "./discovery-cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

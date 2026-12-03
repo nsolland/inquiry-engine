@@ -40,3 +40,17 @@ Compare against a single-agent baseline with matched compute budgets; measure no
 [Simulation ablation pilot results](research/simulation-ablation/RESULTS.md): prospective synthetic comparisons, full raw records, null and failure outcomes. No efficacy claim.
 
 - [Sequential dynamic simulation experiments and raw results](research/dynamic-simulation/RESULTS.md) — four exploratory cohorts, including failure records.
+
+## Open-ended simulator discovery
+
+Do not start with a preferred outcome. Use an existing executable simulator, vary factors, observe its numeric outputs, nominate unexpected factor interactions, freeze the resulting hypotheses, then challenge them on disjoint seeds. This is complementary to the reasoning pipeline and is not an optimizer.
+
+The domain-neutral `discovery.mjs` API and `inquiry-discover` CLI accept complete two-level factorial observations: `{simulatorId, factors: {factorName: [low, high], ...}, rows: [{seed, cell, metrics: {anyObservable: number, ...}}, ...]}`. Factor insertion order defines the cell bitmask; `factorial(factors)` generates cells. Supply at least two seeds per split; every seed needs every cell. Include time-window summaries or other observed features in `metrics`, not a chosen target. The API discovers pairwise interactions, including sign reversals, and emits a digest-sealed hypothesis receipt. It refuses overlapping seeds or mismatched factors/metrics during validation.
+
+```sh
+node discovery-cli.mjs discover discovery-observations.json frozen.json
+# Freeze the receipt before executing unseen simulator seeds.
+node discovery-cli.mjs validate frozen.json holdout-observations.json validation.json
+```
+
+This is bounded discovery: unknown effects within the chosen intervention and observation spaces, not unknown physical laws. Replication in the same simulator is not external evidence or proof of mechanism. The caller must preserve source identity, run provenance and holdout isolation; a digest is not a trusted timestamp. See `research/open-discovery/PROTOCOL.md` for a real multi-agent society pilot.
