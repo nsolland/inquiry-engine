@@ -1,0 +1,107 @@
+{
+  "caseId": "thermal",
+  "arm": "simulation",
+  "selected": [
+    "P5",
+    "P1",
+    "P3"
+  ],
+  "score": {
+    "first": 2,
+    "joint": 2,
+    "ceiling": 2,
+    "reachesCeiling": true
+  },
+  "failure": null,
+  "calls": 2,
+  "log": [
+    {
+      "request": {
+        "model": "tencent/hy4-flash",
+        "temperature": 0.6,
+        "max_tokens": 8192,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a research analyst. Return only valid JSON. Treat inputs as fictional. Do not invent observed facts."
+          },
+          {
+            "role": "user",
+            "content": "{\"instruction\":\"Explicitly construct counterfactual worlds under each competing mechanism. Mentally apply the available probes and compare predicted outcomes across worlds. Return {\\\"notes\\\":[\\\"...\\\",\\\"...\\\",\\\"...\\\",\\\"...\\\"]}, exactly four concise notes of at most 35 words.\",\"input\":\"A fictional enclosure overheats under a fixed nominal workload. Four equally plausible mechanisms are high ambient temperature, blocked air intake, excess processor power, and a biased temperature sensor. Select diagnostic probes. P1 read the original sensor again; P2 record external ambient temperature with an independent thermometer; P3 inspect and measure air flow across the intake; P4 independently measure processor power; P5 use calibrated reference sensors at ambient, intake and processor while measuring actual workload power under the same conditions. Choose from these probes only.\"}"
+          }
+        ]
+      },
+      "startedAt": "2026-12-03T22:16:48.772Z",
+      "usage": {
+        "prompt_tokens": 207,
+        "completion_tokens": 4147,
+        "total_tokens": 4354,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3964,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        },
+        "cost": 0.001179797,
+        "cost_details": {
+          "source": "openrouter_list",
+          "floor_applied": false,
+          "rate_source": "openrouter_catalog"
+        }
+      },
+      "reportedModel": "tencent/hy4-flash",
+      "finishReason": "stop",
+      "response": "{\"notes\":[\"Worlds: high ambient raises ambient/intake/processor; blocked intake lowers airflow with normal ambient/power; excess power raises processor draw; sensor bias leaves real temperatures/power normal while original reading stays high.\",\"Predictions: P2 flags only high-ambient; P3 flags only blocked-intake; P4 flags only excess-power; P1 stays high in every world, so repeating the original sensor cannot discriminate bias from genuine overheating.\",\"P5 separates the worlds: ambient/intake/processor references plus actual power yield high-ambient, blocked-intake, excess-power, or all-normal patterns respectively; paired with P1, all-normal references expose sensor bias.\",\"Selected probes: P1 and P5. P5 subsumes P2-P4 with calibrated same-condition measurements; P1 supplies the original reading needed to confirm disagreement with calibrated references.\"]}",
+      "completedAt": "2026-12-03T22:17:19.442Z"
+    },
+    {
+      "request": {
+        "model": "tencent/hy4-flash",
+        "temperature": 0.6,
+        "max_tokens": 8192,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a research analyst. Return only valid JSON. Treat inputs as fictional. Do not invent observed facts."
+          },
+          {
+            "role": "user",
+            "content": "{\"instruction\":\"Select three distinct probe IDs, highest diagnostic value first. Return only {\\\"probes\\\":[\\\"P1\\\",\\\"P2\\\",\\\"P3\\\"]} using your own choices. Do not invent new probes.\",\"input\":{\"question\":\"A fictional enclosure overheats under a fixed nominal workload. Four equally plausible mechanisms are high ambient temperature, blocked air intake, excess processor power, and a biased temperature sensor. Select diagnostic probes. P1 read the original sensor again; P2 record external ambient temperature with an independent thermometer; P3 inspect and measure air flow across the intake; P4 independently measure processor power; P5 use calibrated reference sensors at ambient, intake and processor while measuring actual workload power under the same conditions. Choose from these probes only.\",\"notes\":[\"Worlds: high ambient raises ambient/intake/processor; blocked intake lowers airflow with normal ambient/power; excess power raises processor draw; sensor bias leaves real temperatures/power normal while original reading stays high.\",\"Predictions: P2 flags only high-ambient; P3 flags only blocked-intake; P4 flags only excess-power; P1 stays high in every world, so repeating the original sensor cannot discriminate bias from genuine overheating.\",\"P5 separates the worlds: ambient/intake/processor references plus actual power yield high-ambient, blocked-intake, excess-power, or all-normal patterns respectively; paired with P1, all-normal references expose sensor bias.\",\"Selected probes: P1 and P5. P5 subsumes P2-P4 with calibrated same-condition measurements; P1 supplies the original reading needed to confirm disagreement with calibrated references.\"]}}"
+          }
+        ]
+      },
+      "startedAt": "2026-12-03T22:17:19.442Z",
+      "usage": {
+        "prompt_tokens": 380,
+        "completion_tokens": 2834,
+        "total_tokens": 3214,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2817,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        },
+        "cost": 0.000822954,
+        "cost_details": {
+          "source": "openrouter_list",
+          "floor_applied": false,
+          "rate_source": "openrouter_catalog"
+        }
+      },
+      "reportedModel": "tencent/hy4-flash",
+      "finishReason": "stop",
+      "response": "{\"probes\":[\"P5\",\"P1\",\"P3\"]}",
+      "completedAt": "2026-12-03T22:17:44.410Z"
+    }
+  ]
+}

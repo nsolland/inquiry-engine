@@ -1,0 +1,107 @@
+{
+  "caseId": "learning",
+  "arm": "direct",
+  "selected": [
+    "P5",
+    "P4",
+    "P2"
+  ],
+  "score": {
+    "first": 2,
+    "joint": 2,
+    "ceiling": 2,
+    "reachesCeiling": true
+  },
+  "failure": null,
+  "calls": 2,
+  "log": [
+    {
+      "request": {
+        "model": "tencent/hy4-flash",
+        "temperature": 0.6,
+        "max_tokens": 8192,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a research analyst. Return only valid JSON. Treat inputs as fictional. Do not invent observed facts."
+          },
+          {
+            "role": "user",
+            "content": "{\"instruction\":\"Directly analyze the diagnostic relevance of the available probes and competing mechanisms. Do not explicitly construct counterfactual worlds. Return {\\\"notes\\\":[\\\"...\\\",\\\"...\\\",\\\"...\\\",\\\"...\\\"]}, exactly four concise notes of at most 35 words.\",\"input\":\"A fictional classifier learns a second task more slowly after training on a first one. Four equally plausible mechanisms are optimizer momentum, output-layer interference, hidden-feature orientation, and a mislabeled evaluation set. Select diagnostic probes to distinguish them, not fixes. Available probes: P1 rerun the same evaluation on the same labels; P2 reset optimizer state only and measure initial loss reduction; P3 reset output head only and measure learning while holding representation fixed; P4 perform a blinded label audit independent of training; P5 use a crossed intervention resetting optimizer versus head separately, plus a label-audited feature-probe on frozen representations; record which intervention restores performance. Choose from these probes only.\"}"
+          }
+        ]
+      },
+      "startedAt": "2026-12-03T22:16:48.748Z",
+      "usage": {
+        "prompt_tokens": 240,
+        "completion_tokens": 2324,
+        "total_tokens": 2564,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2189,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        },
+        "cost": 0.000669844,
+        "cost_details": {
+          "source": "openrouter_list",
+          "floor_applied": false,
+          "rate_source": "openrouter_catalog"
+        }
+      },
+      "reportedModel": "tencent/hy4-flash",
+      "finishReason": "stop",
+      "response": "{\"notes\":[\"P1 only checks repeatability on the same labels; it cannot distinguish optimizer carryover, head interference, feature orientation, or label error.\",\"P2 isolates optimizer momentum: restored initial loss reduction after optimizer-state reset implicates momentum; unchanged dynamics weaken it.\",\"P3 isolates output-layer interference: gains with a fresh head and fixed representation support head conflict; no gain redirects diagnosis.\",\"P4 plus P5 are most discriminating: audit labels, cross optimizer/head resets, and frozen feature-probes identify label error or hidden-feature orientation.\"]}",
+      "completedAt": "2026-12-03T22:17:04.107Z"
+    },
+    {
+      "request": {
+        "model": "tencent/hy4-flash",
+        "temperature": 0.6,
+        "max_tokens": 8192,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a research analyst. Return only valid JSON. Treat inputs as fictional. Do not invent observed facts."
+          },
+          {
+            "role": "user",
+            "content": "{\"instruction\":\"Select three distinct probe IDs, highest diagnostic value first. Return only {\\\"probes\\\":[\\\"P1\\\",\\\"P2\\\",\\\"P3\\\"]} using your own choices. Do not invent new probes.\",\"input\":{\"question\":\"A fictional classifier learns a second task more slowly after training on a first one. Four equally plausible mechanisms are optimizer momentum, output-layer interference, hidden-feature orientation, and a mislabeled evaluation set. Select diagnostic probes to distinguish them, not fixes. Available probes: P1 rerun the same evaluation on the same labels; P2 reset optimizer state only and measure initial loss reduction; P3 reset output head only and measure learning while holding representation fixed; P4 perform a blinded label audit independent of training; P5 use a crossed intervention resetting optimizer versus head separately, plus a label-audited feature-probe on frozen representations; record which intervention restores performance. Choose from these probes only.\",\"notes\":[\"P1 only checks repeatability on the same labels; it cannot distinguish optimizer carryover, head interference, feature orientation, or label error.\",\"P2 isolates optimizer momentum: restored initial loss reduction after optimizer-state reset implicates momentum; unchanged dynamics weaken it.\",\"P3 isolates output-layer interference: gains with a fresh head and fixed representation support head conflict; no gain redirects diagnosis.\",\"P4 plus P5 are most discriminating: audit labels, cross optimizer/head resets, and frozen feature-probes identify label error or hidden-feature orientation.\"]}}"
+          }
+        ]
+      },
+      "startedAt": "2026-12-03T22:17:04.107Z",
+      "usage": {
+        "prompt_tokens": 350,
+        "completion_tokens": 2198,
+        "total_tokens": 2548,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2175,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        },
+        "cost": 0.000642138,
+        "cost_details": {
+          "source": "openrouter_list",
+          "floor_applied": false,
+          "rate_source": "openrouter_catalog"
+        }
+      },
+      "reportedModel": "tencent/hy4-flash",
+      "finishReason": "stop",
+      "response": "{\"probes\":[\"P5\",\"P4\",\"P2\"]}",
+      "completedAt": "2026-12-03T22:17:20.655Z"
+    }
+  ]
+}

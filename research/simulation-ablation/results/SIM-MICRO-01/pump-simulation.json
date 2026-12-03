@@ -1,0 +1,107 @@
+{
+  "caseId": "pump",
+  "arm": "simulation",
+  "selected": [
+    "P3",
+    "P4",
+    "P2"
+  ],
+  "score": {
+    "first": 2,
+    "joint": 2,
+    "ceiling": 2,
+    "reachesCeiling": true
+  },
+  "failure": null,
+  "calls": 2,
+  "log": [
+    {
+      "request": {
+        "model": "tencent/hy4-flash",
+        "temperature": 0.6,
+        "max_tokens": 8192,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a research analyst. Return only valid JSON. Treat inputs as fictional. Do not invent observed facts."
+          },
+          {
+            "role": "user",
+            "content": "{\"instruction\":\"Explicitly construct counterfactual worlds under each competing mechanism. Mentally apply the available probes and compare predicted outcomes across worlds. Return {\\\"notes\\\":[\\\"...\\\",\\\"...\\\",\\\"...\\\",\\\"...\\\"]}, exactly four concise notes of at most 35 words.\",\"input\":\"A fictional closed-loop water pump delivers 20% less flow under its standard operating condition. Four equally plausible mechanisms are suction restriction, internal bypass leakage, drive torque limit, and a biased flow meter. With no new measurements yet, select diagnostic probes to separate mechanisms rather than immediately recommend repairs. The available probes are: P1 repeat the dashboard flow reading at the same setting; P2 measure suction pressure with a calibrated independent gauge; P3 compare independently measured inlet and outlet flow with the bypass return isolated and record motor current under the same load; P4 replace the dashboard meter with a calibrated reference; P5 inspect the bypass return under a controlled pressure difference. Choose from these probes only.\"}"
+          }
+        ]
+      },
+      "startedAt": "2026-12-03T22:16:48.600Z",
+      "usage": {
+        "prompt_tokens": 241,
+        "completion_tokens": 4085,
+        "total_tokens": 4326,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3889,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        },
+        "cost": 0.001164755,
+        "cost_details": {
+          "source": "openrouter_list",
+          "floor_applied": false,
+          "rate_source": "openrouter_catalog"
+        }
+      },
+      "reportedModel": "tencent/hy4-flash",
+      "finishReason": "stop",
+      "response": "{\"notes\":[\"Suction-restriction world: P2 predicts low calibrated suction pressure; P3 low independent flow unchanged by bypass isolation, current not capped; P4 confirms dashboard; P5 normal return.\",\"Bypass-leak world: P5 predicts abnormal return flow; P3 outlet flow rises when bypass isolated; P2 suction pressure not low; P4 confirms low reference flow.\",\"Torque-limit world: P2 suction pressure not low; P5 return normal; P3 predicts reduced real flow with motor current at cap under same load; P4 confirms dashboard.\",\"Biased-meter world: P4 predicts normal reference flow versus low dashboard; P1 merely repeats bias; P2, P3, P5 normal. Select P2/P3/P4/P5; P1 alone nonseparating.\"]}",
+      "completedAt": "2026-12-03T22:17:15.842Z"
+    },
+    {
+      "request": {
+        "model": "tencent/hy4-flash",
+        "temperature": 0.6,
+        "max_tokens": 8192,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a research analyst. Return only valid JSON. Treat inputs as fictional. Do not invent observed facts."
+          },
+          {
+            "role": "user",
+            "content": "{\"instruction\":\"Select three distinct probe IDs, highest diagnostic value first. Return only {\\\"probes\\\":[\\\"P1\\\",\\\"P2\\\",\\\"P3\\\"]} using your own choices. Do not invent new probes.\",\"input\":{\"question\":\"A fictional closed-loop water pump delivers 20% less flow under its standard operating condition. Four equally plausible mechanisms are suction restriction, internal bypass leakage, drive torque limit, and a biased flow meter. With no new measurements yet, select diagnostic probes to separate mechanisms rather than immediately recommend repairs. The available probes are: P1 repeat the dashboard flow reading at the same setting; P2 measure suction pressure with a calibrated independent gauge; P3 compare independently measured inlet and outlet flow with the bypass return isolated and record motor current under the same load; P4 replace the dashboard meter with a calibrated reference; P5 inspect the bypass return under a controlled pressure difference. Choose from these probes only.\",\"notes\":[\"Suction-restriction world: P2 predicts low calibrated suction pressure; P3 low independent flow unchanged by bypass isolation, current not capped; P4 confirms dashboard; P5 normal return.\",\"Bypass-leak world: P5 predicts abnormal return flow; P3 outlet flow rises when bypass isolated; P2 suction pressure not low; P4 confirms low reference flow.\",\"Torque-limit world: P2 suction pressure not low; P5 return normal; P3 predicts reduced real flow with motor current at cap under same load; P4 confirms dashboard.\",\"Biased-meter world: P4 predicts normal reference flow versus low dashboard; P1 merely repeats bias; P2, P3, P5 normal. Select P2/P3/P4/P5; P1 alone nonseparating.\"]}}"
+          }
+        ]
+      },
+      "startedAt": "2026-12-03T22:17:15.842Z",
+      "usage": {
+        "prompt_tokens": 402,
+        "completion_tokens": 4182,
+        "total_tokens": 4584,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4165,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        },
+        "cost": 0.001203282,
+        "cost_details": {
+          "source": "openrouter_list",
+          "floor_applied": false,
+          "rate_source": "openrouter_catalog"
+        }
+      },
+      "reportedModel": "tencent/hy4-flash",
+      "finishReason": "stop",
+      "response": "{\"probes\":[\"P3\",\"P4\",\"P2\"]}",
+      "completedAt": "2026-12-03T22:17:56.695Z"
+    }
+  ]
+}

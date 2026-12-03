@@ -1,0 +1,107 @@
+{
+  "caseId": "pump",
+  "arm": "direct",
+  "selected": [
+    "P3",
+    "P2",
+    "P4"
+  ],
+  "score": {
+    "first": 2,
+    "joint": 2,
+    "ceiling": 2,
+    "reachesCeiling": true
+  },
+  "failure": null,
+  "calls": 2,
+  "log": [
+    {
+      "request": {
+        "model": "tencent/hy4-flash",
+        "temperature": 0.6,
+        "max_tokens": 8192,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a research analyst. Return only valid JSON. Treat inputs as fictional. Do not invent observed facts."
+          },
+          {
+            "role": "user",
+            "content": "{\"instruction\":\"Directly analyze the diagnostic relevance of the available probes and competing mechanisms. Do not explicitly construct counterfactual worlds. Return {\\\"notes\\\":[\\\"...\\\",\\\"...\\\",\\\"...\\\",\\\"...\\\"]}, exactly four concise notes of at most 35 words.\",\"input\":\"A fictional closed-loop water pump delivers 20% less flow under its standard operating condition. Four equally plausible mechanisms are suction restriction, internal bypass leakage, drive torque limit, and a biased flow meter. With no new measurements yet, select diagnostic probes to separate mechanisms rather than immediately recommend repairs. The available probes are: P1 repeat the dashboard flow reading at the same setting; P2 measure suction pressure with a calibrated independent gauge; P3 compare independently measured inlet and outlet flow with the bypass return isolated and record motor current under the same load; P4 replace the dashboard meter with a calibrated reference; P5 inspect the bypass return under a controlled pressure difference. Choose from these probes only.\"}"
+          }
+        ]
+      },
+      "startedAt": "2026-12-03T22:16:48.746Z",
+      "usage": {
+        "prompt_tokens": 239,
+        "completion_tokens": 1934,
+        "total_tokens": 2173,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1791,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        },
+        "cost": 0.000560184,
+        "cost_details": {
+          "source": "openrouter_list",
+          "floor_applied": false,
+          "rate_source": "openrouter_catalog"
+        }
+      },
+      "reportedModel": "tencent/hy4-flash",
+      "finishReason": "stop",
+      "response": "{\"notes\":[\"P1 adds little: repeating the dashboard reading assesses display repeatability, not suction restriction, bypass leakage, torque limiting, or meter bias.\",\"P2 directly tests suction restriction with calibrated suction pressure; it does not resolve bypass leakage, torque limiting, or dashboard flow bias.\",\"P3 is broadest: independent inlet/outlet flow with bypass isolation tests leakage and meter bias, while motor current under matched load tests torque limiting.\",\"P4 isolates dashboard meter bias; P5 directly probes bypass leakage under controlled differential pressure. Together they cover indication and leakage mechanisms.\"]}",
+      "completedAt": "2026-12-03T22:17:04.073Z"
+    },
+    {
+      "request": {
+        "model": "tencent/hy4-flash",
+        "temperature": 0.6,
+        "max_tokens": 8192,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a research analyst. Return only valid JSON. Treat inputs as fictional. Do not invent observed facts."
+          },
+          {
+            "role": "user",
+            "content": "{\"instruction\":\"Select three distinct probe IDs, highest diagnostic value first. Return only {\\\"probes\\\":[\\\"P1\\\",\\\"P2\\\",\\\"P3\\\"]} using your own choices. Do not invent new probes.\",\"input\":{\"question\":\"A fictional closed-loop water pump delivers 20% less flow under its standard operating condition. Four equally plausible mechanisms are suction restriction, internal bypass leakage, drive torque limit, and a biased flow meter. With no new measurements yet, select diagnostic probes to separate mechanisms rather than immediately recommend repairs. The available probes are: P1 repeat the dashboard flow reading at the same setting; P2 measure suction pressure with a calibrated independent gauge; P3 compare independently measured inlet and outlet flow with the bypass return isolated and record motor current under the same load; P4 replace the dashboard meter with a calibrated reference; P5 inspect the bypass return under a controlled pressure difference. Choose from these probes only.\",\"notes\":[\"P1 adds little: repeating the dashboard reading assesses display repeatability, not suction restriction, bypass leakage, torque limiting, or meter bias.\",\"P2 directly tests suction restriction with calibrated suction pressure; it does not resolve bypass leakage, torque limiting, or dashboard flow bias.\",\"P3 is broadest: independent inlet/outlet flow with bypass isolation tests leakage and meter bias, while motor current under matched load tests torque limiting.\",\"P4 isolates dashboard meter bias; P5 directly probes bypass leakage under controlled differential pressure. Together they cover indication and leakage mechanisms.\"]}}"
+          }
+        ]
+      },
+      "startedAt": "2026-12-03T22:17:04.073Z",
+      "usage": {
+        "prompt_tokens": 351,
+        "completion_tokens": 5212,
+        "total_tokens": 5563,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 5195,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        },
+        "cost": 0.001489142,
+        "cost_details": {
+          "source": "openrouter_list",
+          "floor_applied": false,
+          "rate_source": "openrouter_catalog"
+        }
+      },
+      "reportedModel": "tencent/hy4-flash",
+      "finishReason": "stop",
+      "response": "{\"probes\":[\"P3\",\"P2\",\"P4\"]}",
+      "completedAt": "2026-12-03T22:17:41.605Z"
+    }
+  ]
+}

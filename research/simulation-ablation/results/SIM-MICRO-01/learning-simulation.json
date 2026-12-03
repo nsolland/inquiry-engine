@@ -1,0 +1,107 @@
+{
+  "caseId": "learning",
+  "arm": "simulation",
+  "selected": [
+    "P5",
+    "P4",
+    "P2"
+  ],
+  "score": {
+    "first": 2,
+    "joint": 2,
+    "ceiling": 2,
+    "reachesCeiling": true
+  },
+  "failure": null,
+  "calls": 2,
+  "log": [
+    {
+      "request": {
+        "model": "tencent/hy4-flash",
+        "temperature": 0.6,
+        "max_tokens": 8192,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a research analyst. Return only valid JSON. Treat inputs as fictional. Do not invent observed facts."
+          },
+          {
+            "role": "user",
+            "content": "{\"instruction\":\"Explicitly construct counterfactual worlds under each competing mechanism. Mentally apply the available probes and compare predicted outcomes across worlds. Return {\\\"notes\\\":[\\\"...\\\",\\\"...\\\",\\\"...\\\",\\\"...\\\"]}, exactly four concise notes of at most 35 words.\",\"input\":\"A fictional classifier learns a second task more slowly after training on a first one. Four equally plausible mechanisms are optimizer momentum, output-layer interference, hidden-feature orientation, and a mislabeled evaluation set. Select diagnostic probes to distinguish them, not fixes. Available probes: P1 rerun the same evaluation on the same labels; P2 reset optimizer state only and measure initial loss reduction; P3 reset output head only and measure learning while holding representation fixed; P4 perform a blinded label audit independent of training; P5 use a crossed intervention resetting optimizer versus head separately, plus a label-audited feature-probe on frozen representations; record which intervention restores performance. Choose from these probes only.\"}"
+          }
+        ]
+      },
+      "startedAt": "2026-12-03T22:16:48.750Z",
+      "usage": {
+        "prompt_tokens": 242,
+        "completion_tokens": 3710,
+        "total_tokens": 3952,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 3537,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        },
+        "cost": 0.00105945,
+        "cost_details": {
+          "source": "openrouter_list",
+          "floor_applied": false,
+          "rate_source": "openrouter_catalog"
+        }
+      },
+      "reportedModel": "tencent/hy4-flash",
+      "finishReason": "stop",
+      "response": "{\"notes\":[\"Momentum world prediction: P1 repeats slowdown; P4 labels clean; P5 optimizer-reset restores initial loss reduction, head-reset fails, frozen feature-probe normal.\",\"Output-interference world prediction: P1 repeats slowdown; P4 labels clean; P5 head-reset with frozen representation restores learning, optimizer-reset fails, feature-probe normal.\",\"Hidden-orientation world prediction: P1 repeats slowdown; P4 labels clean; P5 neither reset restores, while audited frozen feature-probe shows weak task separability.\",\"Mislabeled-evaluation world prediction: P1 reproduces apparent slowdown; P4 finds label errors; P5 resets fail, audited feature-probe separates classes.\"]}",
+      "completedAt": "2026-12-03T22:17:14.994Z"
+    },
+    {
+      "request": {
+        "model": "tencent/hy4-flash",
+        "temperature": 0.6,
+        "max_tokens": 8192,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a research analyst. Return only valid JSON. Treat inputs as fictional. Do not invent observed facts."
+          },
+          {
+            "role": "user",
+            "content": "{\"instruction\":\"Select three distinct probe IDs, highest diagnostic value first. Return only {\\\"probes\\\":[\\\"P1\\\",\\\"P2\\\",\\\"P3\\\"]} using your own choices. Do not invent new probes.\",\"input\":{\"question\":\"A fictional classifier learns a second task more slowly after training on a first one. Four equally plausible mechanisms are optimizer momentum, output-layer interference, hidden-feature orientation, and a mislabeled evaluation set. Select diagnostic probes to distinguish them, not fixes. Available probes: P1 rerun the same evaluation on the same labels; P2 reset optimizer state only and measure initial loss reduction; P3 reset output head only and measure learning while holding representation fixed; P4 perform a blinded label audit independent of training; P5 use a crossed intervention resetting optimizer versus head separately, plus a label-audited feature-probe on frozen representations; record which intervention restores performance. Choose from these probes only.\",\"notes\":[\"Momentum world prediction: P1 repeats slowdown; P4 labels clean; P5 optimizer-reset restores initial loss reduction, head-reset fails, frozen feature-probe normal.\",\"Output-interference world prediction: P1 repeats slowdown; P4 labels clean; P5 head-reset with frozen representation restores learning, optimizer-reset fails, feature-probe normal.\",\"Hidden-orientation world prediction: P1 repeats slowdown; P4 labels clean; P5 neither reset restores, while audited frozen feature-probe shows weak task separability.\",\"Mislabeled-evaluation world prediction: P1 reproduces apparent slowdown; P4 finds label errors; P5 resets fail, audited feature-probe separates classes.\"]}}"
+          }
+        ]
+      },
+      "startedAt": "2026-12-03T22:17:14.994Z",
+      "usage": {
+        "prompt_tokens": 382,
+        "completion_tokens": 5142,
+        "total_tokens": 5524,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 5091,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        },
+        "cost": 0.001471642,
+        "cost_details": {
+          "source": "openrouter_list",
+          "floor_applied": false,
+          "rate_source": "openrouter_catalog"
+        }
+      },
+      "reportedModel": "tencent/hy4-flash",
+      "finishReason": "stop",
+      "response": "{\"probes\":[\"P5\",\"P4\",\"P2\"]}",
+      "completedAt": "2026-12-03T22:17:54.449Z"
+    }
+  ]
+}

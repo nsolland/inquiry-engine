@@ -1,0 +1,559 @@
+{
+  "schemaVersion": "simulation-micro-pilot.v1",
+  "model": "tencent/hy4-flash",
+  "protocolDigest": "4ead10c90e2993eb86a5ff22a527ce0e80431908e03f6c81c2a4c0090996346e",
+  "casesDigest": "2ffa33dc2c60aa2a956f1e884d2572e8607dc109a85d92db236e7cda8b4f35a8",
+  "pairs": [
+    {
+      "caseId": "pump",
+      "results": [
+        {
+          "caseId": "pump",
+          "arm": "simulation",
+          "selected": [
+            "P3",
+            "P4",
+            "P2"
+          ],
+          "score": {
+            "first": 2,
+            "joint": 2,
+            "ceiling": 2,
+            "reachesCeiling": true
+          },
+          "failure": null,
+          "calls": 2,
+          "usage": [
+            {
+              "prompt_tokens": 241,
+              "completion_tokens": 4085,
+              "total_tokens": 4326,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 3889,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.001164755,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 402,
+              "completion_tokens": 4182,
+              "total_tokens": 4584,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 4165,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.001203282,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            }
+          ]
+        },
+        {
+          "caseId": "pump",
+          "arm": "direct",
+          "selected": [
+            "P3",
+            "P2",
+            "P4"
+          ],
+          "score": {
+            "first": 2,
+            "joint": 2,
+            "ceiling": 2,
+            "reachesCeiling": true
+          },
+          "failure": null,
+          "calls": 2,
+          "usage": [
+            {
+              "prompt_tokens": 239,
+              "completion_tokens": 1934,
+              "total_tokens": 2173,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 1791,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.000560184,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 351,
+              "completion_tokens": 5212,
+              "total_tokens": 5563,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 5195,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.001489142,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "caseId": "learning",
+      "results": [
+        {
+          "caseId": "learning",
+          "arm": "direct",
+          "selected": [
+            "P5",
+            "P4",
+            "P2"
+          ],
+          "score": {
+            "first": 2,
+            "joint": 2,
+            "ceiling": 2,
+            "reachesCeiling": true
+          },
+          "failure": null,
+          "calls": 2,
+          "usage": [
+            {
+              "prompt_tokens": 240,
+              "completion_tokens": 2324,
+              "total_tokens": 2564,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 2189,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.000669844,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 350,
+              "completion_tokens": 2198,
+              "total_tokens": 2548,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 2175,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.000642138,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            }
+          ]
+        },
+        {
+          "caseId": "learning",
+          "arm": "simulation",
+          "selected": [
+            "P5",
+            "P4",
+            "P2"
+          ],
+          "score": {
+            "first": 2,
+            "joint": 2,
+            "ceiling": 2,
+            "reachesCeiling": true
+          },
+          "failure": null,
+          "calls": 2,
+          "usage": [
+            {
+              "prompt_tokens": 242,
+              "completion_tokens": 3710,
+              "total_tokens": 3952,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 3537,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00105945,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 382,
+              "completion_tokens": 5142,
+              "total_tokens": 5524,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 5091,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.001471642,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "caseId": "inventory",
+      "results": [
+        {
+          "caseId": "inventory",
+          "arm": "simulation",
+          "selected": [
+            "P2",
+            "P3",
+            "P4"
+          ],
+          "score": {
+            "first": 0.8112781244591328,
+            "joint": 2,
+            "ceiling": 0.8112781244591328,
+            "reachesCeiling": true
+          },
+          "failure": null,
+          "calls": 2,
+          "usage": [
+            {
+              "prompt_tokens": 210,
+              "completion_tokens": 3784,
+              "total_tokens": 3994,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 3602,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.001078004,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 355,
+              "completion_tokens": 2492,
+              "total_tokens": 2847,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 2462,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.000725102,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            }
+          ]
+        },
+        {
+          "caseId": "inventory",
+          "arm": "direct",
+          "selected": [
+            "P2",
+            "P3",
+            "P4"
+          ],
+          "score": {
+            "first": 0.8112781244591328,
+            "joint": 2,
+            "ceiling": 0.8112781244591328,
+            "reachesCeiling": true
+          },
+          "failure": null,
+          "calls": 2,
+          "usage": [
+            {
+              "prompt_tokens": 208,
+              "completion_tokens": 1752,
+              "total_tokens": 1960,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 1627,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.000506872,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 318,
+              "completion_tokens": 3791,
+              "total_tokens": 4109,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 3774,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.001087531,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "caseId": "thermal",
+      "results": [
+        {
+          "caseId": "thermal",
+          "arm": "direct",
+          "selected": [
+            "P5",
+            "P3",
+            "P4"
+          ],
+          "score": {
+            "first": 2,
+            "joint": 2,
+            "ceiling": 2,
+            "reachesCeiling": true
+          },
+          "failure": null,
+          "calls": 2,
+          "usage": [
+            {
+              "prompt_tokens": 205,
+              "completion_tokens": 1896,
+              "total_tokens": 2101,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 1782,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.000547126,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 311,
+              "completion_tokens": 2195,
+              "total_tokens": 2506,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 2163,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.000638565,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            }
+          ]
+        },
+        {
+          "caseId": "thermal",
+          "arm": "simulation",
+          "selected": [
+            "P5",
+            "P1",
+            "P3"
+          ],
+          "score": {
+            "first": 2,
+            "joint": 2,
+            "ceiling": 2,
+            "reachesCeiling": true
+          },
+          "failure": null,
+          "calls": 2,
+          "usage": [
+            {
+              "prompt_tokens": 207,
+              "completion_tokens": 4147,
+              "total_tokens": 4354,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 3964,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.001179797,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 380,
+              "completion_tokens": 2834,
+              "total_tokens": 3214,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 2817,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.000822954,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "completePairs": 4,
+  "contrast": [
+    {
+      "caseId": "pump",
+      "first": 0,
+      "joint": 0
+    },
+    {
+      "caseId": "learning",
+      "first": 0,
+      "joint": 0
+    },
+    {
+      "caseId": "inventory",
+      "first": 0,
+      "joint": 0
+    },
+    {
+      "caseId": "thermal",
+      "first": 0,
+      "joint": 0
+    }
+  ],
+  "meanFirstDelta": 0,
+  "meanJointDelta": 0,
+  "claim": "EXPLORATORY_SYNTHETIC_MICRO_PILOT",
+  "receiptDigest": "45e6976547c8d4d49ca775dc903db014ecbd1c3d7ef35d7a6bd146187499bed1"
+}
