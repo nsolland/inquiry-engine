@@ -1,0 +1,12 @@
+# Socratic inquiry: executable recursive pilot
+
+SOC-01 failed before simulation because a model returned four parameter keys, including a redundant baseline value. The failed receipt is retained. SOC-02 used the separately committed correction (9376934) and completed two adaptive rounds with Mistral Small 3.2 24B Instruct through the local model proxy. Six model calls, 16 paired-world executions, 115,200 citizen-periods, 31 hash-chained events. Both prospective predictions failed the declared replication criterion. The second round followed the first round's revised question rather than a fixed sequence of predefined experiments.
+
+| Round | Changes from baseline | Predicted discriminator | Discovery mean delta | Holdout mean delta | Replicated |
+|---|---|---|---:|---:|---|
+| 1 | coordination .12→.40, policy evolving→dynamic, participation .70→.85 | projectSuccess:change decreases by at least .05 | 0 | +.125 | No |
+| 2 | coordination .12→.40, policy evolving→central, participation .70→.30 | absolute projectSuccess:change delta ≥.10 | -.025 | +.125 | No |
+
+`projectSuccess:change` is the difference between late- and early-window mean successful projects per period. Both holdout splits had only 50% sign agreement. Neither supports the stated prediction. These joint contrasts cannot identify the effect of any one factor or an interaction. The model revised its question, but its second interpretation inaccurately suggested increased participation when the intervention lowered it. Model interpretations are not measurements or evidence. Following that observed error, the revision prompt explicitly supplies baseline values and the deterministic replication verdict, and labels interpretations unverified. This final prompt/status change has unit-test coverage, not a new live pilot.
+
+Receipts, journals and frozen predictions are retained under results/. All journal links and receipt digests were recomputed; stored paired deltas match the recorded observations. These are checks of recorded data, not an independent rerun of all simulation trajectories. The original private source is not published. No empirical real-world or comparative method-efficacy claim is made. The model can propose changes within the adapter registry, including alternative institutional policies, but cannot invent and execute unreviewed world rules. A mechanism-isolating factorial follow-up and cross-domain replication remain open.
