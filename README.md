@@ -56,3 +56,15 @@ node discovery-cli.mjs validate frozen.json holdout-observations.json validation
 This is bounded discovery: unknown effects within the chosen intervention and observation spaces, not unknown physical laws. Replication in the same simulator is not external evidence or proof of mechanism. The caller must preserve source identity, run provenance and holdout isolation; a digest is not a trusted timestamp. See `research/open-discovery/PROTOCOL.md` for a real multi-agent society pilot.
 
 - [OPEN-DISC-01: simulator-driven discovery and holdout results](research/open-discovery/RESULTS.md) — existing agent society, no predefined target outcome.
+
+## Socratic inquiry with executable worlds
+
+`runSocratic` in `socratic.mjs` and the `inquiry-socratic` CLI implement a recursive question–challenge–intervention–observation–revision loop. Each round challenges an assumption, proposes a permitted change to the world, freezes a measurable prospective discriminator, runs matched simulations on separate discovery and holdout seeds, and feeds the outcomes (including failed predictions) into the next question. It does not optimize a fixed outcome.
+
+```sh
+node socratic-cli.mjs config.json new-run-directory
+```
+
+See `research/socratic/config.example.json` for a concrete adapter configuration. Supply a **trusted** local `.mjs` adapter exporting `createAdapter(config)` with `id`, `factors` (permitted values), `baseline`, `metrics` and `simulate(world, seed)`. Adapters are executable local code and must be reviewed; the model never supplies the executable code. The model endpoint is explicitly configured using the existing INQUIRY environment variables. The model receives the question, available interventions and observed summaries; it does not receive the held-out seeds. Event journal and final receipt preserve proposed changes, observations, negative findings and revised questions. Model outputs cannot authorize external actions.
+
+This is open-ended inquiry within declared simulator capabilities, not unrestricted discovery of new physical laws. Joint interventions need subsequent isolation; a replicated result is evidence within a simulator only. The adapter registry can include structural model alternatives, and different adapters can represent different domains. New mechanisms outside that registry need a new reviewed adapter.
