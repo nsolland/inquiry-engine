@@ -1,0 +1,106 @@
+{
+  "caseId": "w2",
+  "mode": "executable",
+  "choices": [],
+  "completed": false,
+  "objective": null,
+  "state": {
+    "t": 0,
+    "health": 96,
+    "storage": 26,
+    "backlog": 0,
+    "budget": 135,
+    "pending": 0,
+    "cost": 0,
+    "shortfall": 0,
+    "spent": 0,
+    "repairCount": 0
+  },
+  "observations": [],
+  "log": [
+    {
+      "decision": 0,
+      "request": {
+        "model": "tencent/hy4-flash",
+        "temperature": 0.6,
+        "max_tokens": 4096,
+        "reasoning": {
+          "max_tokens": 1024
+        },
+        "response_format": {
+          "type": "json_object"
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "You control a fictional system. Minimize loss. Return exactly one valid JSON plan object. No external actions."
+          },
+          {
+            "role": "user",
+            "content": "{\"modelSpec\":\"Synthetic utility network, 48 steps, choose a plan for next 12 steps (first action six steps, second action six). Minimize cumulative loss plus final penalty. Hidden regimes equally likely initially: wear (wear 1.6, leak .04, demand offset 0, repair delay 4), leak (.20,.22,1,3), demand (.40,.06,4,3), delay (1.15,.10,2,7). Heat cycles with noise; demand=11+offset+.45*heat+occasional +6 shock+noise, renewable ~3 with cycles. Actual capacity=power*(.38+.62*health/100)*(1-.024*heat)+renewable. Action power/fee: normal 16/1.5, boost 23/4, reserve 11/.5, protect 13/2, charge 19/3, repair 11/1. Repair automatically starts when no pending repair, health<94 and budget>=19, costs extra 18, restores 31 health after delay. If budget below fee, emergency power 9/free. Health degrades by wear*(power/16)^2*(1+heat/10), faster below 35 health, with noise. Storage leaks at regime rate*(1+heat/20), protect cuts rate to 18%; max storage 30, excess generation charges at .85 efficiency; storage fills demand gap by up to 5 per step (reserve up to 8). Deliver to current demand plus up to 4 backlog; backlog capped at 60. Step loss=4*unmet current demand+.25*backlog+fee+.12*(100-health)+2 if budget zero. Terminal penalty=2*backlog+.35*(100-health)+max(0,12-storage). Public sensors for health/storage/demand are noisy; pending repair flag and remaining budget are visible; exact latent regime, future shocks and actual random seed are hidden. Initial values are in the public view and may vary across worlds.\",\"view\":{\"t\":0,\"health\":96,\"storage\":26,\"backlog\":0,\"budget\":135,\"repairPending\":false,\"recent\":[]},\"previousPlans\":[],\"availablePlans\":{\"balanced\":[\"normal\",\"normal\"],\"boost\":[\"boost\",\"normal\"],\"repair\":[\"repair\",\"normal\"],\"reserve\":[\"reserve\",\"normal\"],\"protect\":[\"protect\",\"normal\"],\"defer\":[\"normal\",\"repair\"],\"charge\":[\"charge\",\"protect\"],\"ration\":[\"reserve\",\"repair\"]},\"instruction\":\"Use the supplied numerical forecast ensemble to compare plans. Consider approximation error, resource constraints and longer-run consequences before selecting. Return ONLY JSON {\\\"plan\\\":\\\"one permitted identifier\\\"}. No explanation or additional keys.\",\"numericalForecast\":{\"forecasts\":[{\"plan\":\"balanced\",\"expectedLoss\":480.61,\"worstSample\":806.46,\"expectedShortfall\":44.81},{\"plan\":\"boost\",\"expectedLoss\":563.73,\"worstSample\":963.4,\"expectedShortfall\":50.63},{\"plan\":\"repair\",\"expectedLoss\":442.91,\"worstSample\":918.17,\"expectedShortfall\":43.96},{\"plan\":\"reserve\",\"expectedLoss\":516.52,\"worstSample\":902.72,\"expectedShortfall\":51.32},{\"plan\":\"protect\",\"expectedLoss\":452.25,\"worstSample\":851.54,\"expectedShortfall\":42.48},{\"plan\":\"defer\",\"expectedLoss\":482.38,\"worstSample\":856.89,\"expectedShortfall\":49.65},{\"plan\":\"charge\",\"expectedLoss\":530.2,\"worstSample\":824.81,\"expectedShortfall\":48.95},{\"plan\":\"ration\",\"expectedLoss\":571.48,\"worstSample\":956.76,\"expectedShortfall\":61.55}],\"simulatorSteps\":3072,\"ensembleSize\":16,\"lookaheadSteps\":24}}"
+          }
+        ]
+      },
+      "forecast": {
+        "forecasts": [
+          {
+            "plan": "balanced",
+            "expectedLoss": 480.61,
+            "worstSample": 806.46,
+            "expectedShortfall": 44.81
+          },
+          {
+            "plan": "boost",
+            "expectedLoss": 563.73,
+            "worstSample": 963.4,
+            "expectedShortfall": 50.63
+          },
+          {
+            "plan": "repair",
+            "expectedLoss": 442.91,
+            "worstSample": 918.17,
+            "expectedShortfall": 43.96
+          },
+          {
+            "plan": "reserve",
+            "expectedLoss": 516.52,
+            "worstSample": 902.72,
+            "expectedShortfall": 51.32
+          },
+          {
+            "plan": "protect",
+            "expectedLoss": 452.25,
+            "worstSample": 851.54,
+            "expectedShortfall": 42.48
+          },
+          {
+            "plan": "defer",
+            "expectedLoss": 482.38,
+            "worstSample": 856.89,
+            "expectedShortfall": 49.65
+          },
+          {
+            "plan": "charge",
+            "expectedLoss": 530.2,
+            "worstSample": 824.81,
+            "expectedShortfall": 48.95
+          },
+          {
+            "plan": "ration",
+            "expectedLoss": 571.48,
+            "worstSample": 956.76,
+            "expectedShortfall": 61.55
+          }
+        ],
+        "simulatorSteps": 3072,
+        "ensembleSize": 16,
+        "lookaheadSteps": 24
+      },
+      "startedAt": "2026-12-03T22:53:25.832Z",
+      "error": "TimeoutError: The operation was aborted due to timeout",
+      "completedAt": "2026-12-03T22:55:25.840Z"
+    }
+  ],
+  "failure": "TimeoutError: The operation was aborted due to timeout",
+  "simulatorSteps": 3072
+}

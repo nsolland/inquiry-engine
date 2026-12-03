@@ -1,0 +1,238 @@
+[
+  {
+    "caseId": "w1",
+    "balanced": {
+      "caseId": "w1",
+      "choices": [
+        "balanced",
+        "balanced",
+        "balanced",
+        "balanced"
+      ],
+      "state": {
+        "t": 48,
+        "health": 0,
+        "storage": 0,
+        "backlog": 60,
+        "budget": 98,
+        "pending": 0,
+        "cost": 1893.7545499313394,
+        "shortfall": 203.21854457567835,
+        "spent": 72,
+        "repairCount": 0
+      },
+      "objective": 2060.754549931339,
+      "simulatorSteps": 0
+    },
+    "greedy": {
+      "caseId": "w1",
+      "choices": [
+        "repair",
+        "repair",
+        "defer",
+        "boost"
+      ],
+      "state": {
+        "t": 48,
+        "health": 46.59246517572185,
+        "storage": 0,
+        "backlog": 7.184926861722193,
+        "budget": 38,
+        "pending": 0,
+        "cost": 685.7080126466341,
+        "shortfall": 60.010068694745506,
+        "spent": 132,
+        "repairCount": 3
+      },
+      "objective": 730.7705035585758,
+      "simulatorSteps": 10752
+    },
+    "hindsight": {
+      "objective": 603.3971479288472,
+      "choices": [
+        "defer",
+        "boost",
+        "repair",
+        "protect"
+      ],
+      "enumerated": 4096
+    }
+  },
+  {
+    "caseId": "w2",
+    "balanced": {
+      "caseId": "w2",
+      "choices": [
+        "balanced",
+        "balanced",
+        "balanced",
+        "balanced"
+      ],
+      "state": {
+        "t": 48,
+        "health": 82.56590437051527,
+        "storage": 0,
+        "backlog": 20.602758584252754,
+        "budget": 63,
+        "pending": 0,
+        "cost": 388.7506827189158,
+        "shortfall": 43.74432370894815,
+        "spent": 72,
+        "repairCount": 0
+      },
+      "objective": 448.058133357741,
+      "simulatorSteps": 0
+    },
+    "greedy": {
+      "caseId": "w2",
+      "choices": [
+        "repair",
+        "boost",
+        "defer",
+        "boost"
+      ],
+      "state": {
+        "t": 48,
+        "health": 93.92100657106691,
+        "storage": 0,
+        "backlog": 6.241316972728512,
+        "budget": 21,
+        "pending": 0,
+        "cost": 398.0282059503952,
+        "shortfall": 40.60074662191177,
+        "spent": 114,
+        "repairCount": 1
+      },
+      "objective": 424.6384875959788,
+      "simulatorSteps": 10752
+    },
+    "hindsight": {
+      "objective": 243.62777965812873,
+      "choices": [
+        "boost",
+        "charge",
+        "ration",
+        "boost"
+      ],
+      "enumerated": 4096
+    }
+  },
+  {
+    "caseId": "w3",
+    "balanced": {
+      "caseId": "w3",
+      "choices": [
+        "balanced",
+        "balanced",
+        "balanced",
+        "balanced"
+      ],
+      "state": {
+        "t": 48,
+        "health": 64.73243208262959,
+        "storage": 0,
+        "backlog": 60,
+        "budget": 188,
+        "pending": 0,
+        "cost": 1385.7891173189473,
+        "shortfall": 170.79274121881662,
+        "spent": 72,
+        "repairCount": 0
+      },
+      "objective": 1530.132766090027,
+      "simulatorSteps": 0
+    },
+    "greedy": {
+      "caseId": "w3",
+      "choices": [
+        "repair",
+        "boost",
+        "repair",
+        "boost"
+      ],
+      "state": {
+        "t": 48,
+        "health": 82.59512746789144,
+        "storage": 0,
+        "backlog": 60,
+        "budget": 128,
+        "pending": 0,
+        "cost": 1226.6776073296044,
+        "shortfall": 135.6459540924335,
+        "spent": 132,
+        "repairCount": 2
+      },
+      "objective": 1364.7693127158423,
+      "simulatorSteps": 10752
+    },
+    "hindsight": {
+      "objective": 1100.3924634145917,
+      "choices": [
+        "boost",
+        "repair",
+        "boost",
+        "boost"
+      ],
+      "enumerated": 4096
+    }
+  },
+  {
+    "caseId": "w4",
+    "balanced": {
+      "caseId": "w4",
+      "choices": [
+        "balanced",
+        "balanced",
+        "balanced",
+        "balanced"
+      ],
+      "state": {
+        "t": 48,
+        "health": 0,
+        "storage": 0,
+        "backlog": 60,
+        "budget": 48,
+        "pending": 0,
+        "cost": 2403.8094155785966,
+        "shortfall": 312.12131149015005,
+        "spent": 72,
+        "repairCount": 0
+      },
+      "objective": 2570.8094155785966,
+      "simulatorSteps": 0
+    },
+    "greedy": {
+      "caseId": "w4",
+      "choices": [
+        "repair",
+        "repair",
+        "defer",
+        "balanced"
+      ],
+      "state": {
+        "t": 48,
+        "health": 77.15560006264221,
+        "storage": 0,
+        "backlog": 60,
+        "budget": 3,
+        "pending": 0,
+        "cost": 1337.5043037173598,
+        "shortfall": 162.14133714774826,
+        "spent": 117,
+        "repairCount": 3
+      },
+      "objective": 1477.499843695435,
+      "simulatorSteps": 10752
+    },
+    "hindsight": {
+      "objective": 1453.4349231075541,
+      "choices": [
+        "repair",
+        "repair",
+        "balanced",
+        "boost"
+      ],
+      "enumerated": 4096
+    }
+  }
+]
