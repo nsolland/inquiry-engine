@@ -1,0 +1,367 @@
+{
+  "frozenDigest": "5f0594c4e1b0490cf9fbdcd3bf0460a0b720098975f386058d87385c815a3cee",
+  "holdoutDigest": "7877b28117c281869890ca99a3a72e496c383ca02508c212f001ad3e4cd09ca2",
+  "results": [
+    {
+      "id": "[\"participation\",\"coordination\",\"participation:early\"]",
+      "discovery": {
+        "id": "[\"participation\",\"coordination\",\"participation:early\"]",
+        "factors": [
+          "participation",
+          "coordination"
+        ],
+        "metric": "participation:early",
+        "effect": 0.005625000000000005,
+        "low": 0.003984375000000005,
+        "high": 0.00960937500000001,
+        "range": 0.02625000000000001,
+        "normalized": 0.2142857142857144,
+        "consistent": 1,
+        "reversal": false,
+        "seedEffects": [
+          {
+            "seed": 16001,
+            "low": 0.0028124999999999956,
+            "high": 0.0084375,
+            "interaction": 0.005625000000000005
+          },
+          {
+            "seed": 16002,
+            "low": 0.004687500000000011,
+            "high": 0.010000000000000037,
+            "interaction": 0.0053125000000000255
+          },
+          {
+            "seed": 16003,
+            "low": 0.0028125000000000094,
+            "high": 0.013124999999999998,
+            "interaction": 0.010312499999999988
+          },
+          {
+            "seed": 16004,
+            "low": 0.005625000000000005,
+            "high": 0.006875000000000006,
+            "interaction": 0.0012500000000000011
+          }
+        ]
+      },
+      "holdout": {
+        "id": "[\"participation\",\"coordination\",\"participation:early\"]",
+        "factors": [
+          "participation",
+          "coordination"
+        ],
+        "metric": "participation:early",
+        "effect": 0.004244791666666664,
+        "low": 0.003619791666666688,
+        "high": 0.007864583333333352,
+        "range": 0.01666666666666672,
+        "normalized": 0.25468749999999907,
+        "consistent": 1,
+        "reversal": false,
+        "seedEffects": [
+          {
+            "seed": 26001,
+            "low": 0.0031250000000000167,
+            "high": 0.006250000000000019,
+            "interaction": 0.0031250000000000028
+          },
+          {
+            "seed": 26002,
+            "low": 0.008541666666666697,
+            "high": 0.012604166666666694,
+            "interaction": 0.004062499999999997
+          },
+          {
+            "seed": 26003,
+            "low": 0.0015625000000000083,
+            "high": 0.007083333333333358,
+            "interaction": 0.00552083333333335
+          },
+          {
+            "seed": 26004,
+            "low": 0.0012500000000000289,
+            "high": 0.005520833333333336,
+            "interaction": 0.004270833333333307
+          }
+        ]
+      },
+      "sameDirection": true,
+      "magnitudeRetained": true,
+      "pass": true,
+      "reversalReplicated": false,
+      "status": "REPLICATED_IN_SIMULATOR"
+    },
+    {
+      "id": "[\"participation\",\"coordination\",\"blocked:early\"]",
+      "discovery": {
+        "id": "[\"participation\",\"coordination\",\"blocked:early\"]",
+        "factors": [
+          "participation",
+          "coordination"
+        ],
+        "metric": "blocked:early",
+        "effect": -0.22500000000000003,
+        "low": -0.159375,
+        "high": -0.384375,
+        "range": 1.05,
+        "normalized": 0.2142857142857143,
+        "consistent": 1,
+        "reversal": false,
+        "seedEffects": [
+          {
+            "seed": 16001,
+            "low": -0.11249999999999999,
+            "high": -0.3374999999999999,
+            "interaction": -0.22499999999999992
+          },
+          {
+            "seed": 16002,
+            "low": -0.18750000000000006,
+            "high": -0.39999999999999997,
+            "interaction": -0.2124999999999999
+          },
+          {
+            "seed": 16003,
+            "low": -0.11249999999999993,
+            "high": -0.5250000000000002,
+            "interaction": -0.4125000000000003
+          },
+          {
+            "seed": 16004,
+            "low": -0.22499999999999998,
+            "high": -0.275,
+            "interaction": -0.050000000000000044
+          }
+        ]
+      },
+      "holdout": {
+        "id": "[\"participation\",\"coordination\",\"blocked:early\"]",
+        "factors": [
+          "participation",
+          "coordination"
+        ],
+        "metric": "blocked:early",
+        "effect": -0.171875,
+        "low": -0.09062499999999997,
+        "high": -0.26249999999999996,
+        "range": 0.65,
+        "normalized": 0.2644230769230769,
+        "consistent": 1,
+        "reversal": false,
+        "seedEffects": [
+          {
+            "seed": 26001,
+            "low": -0.12499999999999989,
+            "high": -0.2499999999999999,
+            "interaction": -0.125
+          },
+          {
+            "seed": 26002,
+            "low": -0.12500000000000006,
+            "high": -0.28750000000000003,
+            "interaction": -0.16249999999999998
+          },
+          {
+            "seed": 26003,
+            "low": -0.0625,
+            "high": -0.3,
+            "interaction": -0.2375
+          },
+          {
+            "seed": 26004,
+            "low": -0.04999999999999993,
+            "high": -0.21250000000000002,
+            "interaction": -0.1625000000000001
+          }
+        ]
+      },
+      "sameDirection": true,
+      "magnitudeRetained": true,
+      "pass": true,
+      "reversalReplicated": false,
+      "status": "REPLICATED_IN_SIMULATOR"
+    },
+    {
+      "id": "[\"participation\",\"coordination\",\"projects:early\"]",
+      "discovery": {
+        "id": "[\"participation\",\"coordination\",\"projects:early\"]",
+        "factors": [
+          "participation",
+          "coordination"
+        ],
+        "metric": "projects:early",
+        "effect": 0.22499999999999998,
+        "low": 0.15937500000000004,
+        "high": 0.384375,
+        "range": 1.0499999999999998,
+        "normalized": 0.2142857142857143,
+        "consistent": 1,
+        "reversal": false,
+        "seedEffects": [
+          {
+            "seed": 16001,
+            "low": 0.11250000000000027,
+            "high": 0.33750000000000036,
+            "interaction": 0.2250000000000001
+          },
+          {
+            "seed": 16002,
+            "low": 0.18749999999999956,
+            "high": 0.3999999999999999,
+            "interaction": 0.21250000000000036
+          },
+          {
+            "seed": 16003,
+            "low": 0.11250000000000027,
+            "high": 0.5249999999999999,
+            "interaction": 0.41249999999999964
+          },
+          {
+            "seed": 16004,
+            "low": 0.2250000000000001,
+            "high": 0.2749999999999999,
+            "interaction": 0.04999999999999982
+          }
+        ]
+      },
+      "holdout": {
+        "id": "[\"participation\",\"coordination\",\"projects:early\"]",
+        "factors": [
+          "participation",
+          "coordination"
+        ],
+        "metric": "projects:early",
+        "effect": 0.1718749999999999,
+        "low": 0.09062500000000018,
+        "high": 0.26250000000000007,
+        "range": 0.6499999999999999,
+        "normalized": 0.26442307692307676,
+        "consistent": 1,
+        "reversal": false,
+        "seedEffects": [
+          {
+            "seed": 26001,
+            "low": 0.12500000000000044,
+            "high": 0.25000000000000044,
+            "interaction": 0.125
+          },
+          {
+            "seed": 26002,
+            "low": 0.125,
+            "high": 0.2875000000000001,
+            "interaction": 0.1625000000000001
+          },
+          {
+            "seed": 26003,
+            "low": 0.0625,
+            "high": 0.2999999999999998,
+            "interaction": 0.23749999999999982
+          },
+          {
+            "seed": 26004,
+            "low": 0.050000000000000266,
+            "high": 0.2124999999999999,
+            "interaction": 0.16249999999999964
+          }
+        ]
+      },
+      "sameDirection": true,
+      "magnitudeRetained": true,
+      "pass": true,
+      "reversalReplicated": false,
+      "status": "REPLICATED_IN_SIMULATOR"
+    },
+    {
+      "id": "[\"participation\",\"coordination\",\"projectSuccess:early\"]",
+      "discovery": {
+        "id": "[\"participation\",\"coordination\",\"projectSuccess:early\"]",
+        "factors": [
+          "participation",
+          "coordination"
+        ],
+        "metric": "projectSuccess:early",
+        "effect": 0.20624999999999982,
+        "low": 0.2875,
+        "high": 0.4937499999999998,
+        "range": 1.2,
+        "normalized": 0.17187499999999986,
+        "consistent": 1,
+        "reversal": false,
+        "seedEffects": [
+          {
+            "seed": 16001,
+            "low": 0.19999999999999973,
+            "high": 0.39999999999999947,
+            "interaction": 0.19999999999999973
+          },
+          {
+            "seed": 16002,
+            "low": 0.23750000000000027,
+            "high": 0.6999999999999997,
+            "interaction": 0.46249999999999947
+          },
+          {
+            "seed": 16003,
+            "low": 0.2875000000000001,
+            "high": 0.375,
+            "interaction": 0.08749999999999991
+          },
+          {
+            "seed": 16004,
+            "low": 0.4249999999999998,
+            "high": 0.5,
+            "interaction": 0.07500000000000018
+          }
+        ]
+      },
+      "holdout": {
+        "id": "[\"participation\",\"coordination\",\"projectSuccess:early\"]",
+        "factors": [
+          "participation",
+          "coordination"
+        ],
+        "metric": "projectSuccess:early",
+        "effect": 0.15312499999999996,
+        "low": 0.24687500000000018,
+        "high": 0.40000000000000013,
+        "range": 1.25,
+        "normalized": 0.12249999999999997,
+        "consistent": 1,
+        "reversal": false,
+        "seedEffects": [
+          {
+            "seed": 26001,
+            "low": 0.15000000000000036,
+            "high": 0.32499999999999973,
+            "interaction": 0.17499999999999938
+          },
+          {
+            "seed": 26002,
+            "low": 0.27500000000000036,
+            "high": 0.5375000000000001,
+            "interaction": 0.26249999999999973
+          },
+          {
+            "seed": 26003,
+            "low": 0.2625000000000002,
+            "high": 0.37500000000000044,
+            "interaction": 0.11250000000000027
+          },
+          {
+            "seed": 26004,
+            "low": 0.2999999999999998,
+            "high": 0.36250000000000027,
+            "interaction": 0.06250000000000044
+          }
+        ]
+      },
+      "sameDirection": true,
+      "magnitudeRetained": true,
+      "pass": true,
+      "reversalReplicated": false,
+      "status": "REPLICATED_IN_SIMULATOR"
+    }
+  ],
+  "digest": "2aad2c6eb373b400cad69e24e02fb8ed1775e5309e3419e3e27874d3c7e6c8de"
+}

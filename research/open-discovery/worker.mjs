@@ -1,0 +1,1 @@
+import {parentPort,workerData} from 'node:worker_threads';import {loadSociety,simulateCell} from './society.mjs';const s=loadSociety(workerData.source);for(const job of workerData.jobs){try{parentPort.postMessage({ok:true,row:simulateCell(s,job.seed,job.cell,job.values)});}catch(e){parentPort.postMessage({ok:false,job,error:String(e)});}}
