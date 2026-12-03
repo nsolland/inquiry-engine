@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {informationGain,score} from './score.mjs';
+test('oracle counts partitions rather than model opinions',()=>{const p={A:[0,0,0,0],B:[1,0,0,0],C:[0,1,2,3],D:[0,1,0,0]};assert.equal(informationGain(p,['A']),0);assert.equal(informationGain(p,['C']),2);assert.ok(Math.abs(informationGain(p,['B'])-0.8112781244591328)<1e-9);assert.equal(informationGain(p,['B','D']),1.5);assert.equal(score(p,['C','B','A']).reachesCeiling,true);assert.throws(()=>score(p,['B','B','A']));});
