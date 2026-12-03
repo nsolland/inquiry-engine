@@ -54,3 +54,5 @@ node discovery-cli.mjs validate frozen.json holdout-observations.json validation
 ```
 
 This is bounded discovery: unknown effects within the chosen intervention and observation spaces, not unknown physical laws. Replication in the same simulator is not external evidence or proof of mechanism. The caller must preserve source identity, run provenance and holdout isolation; a digest is not a trusted timestamp. See `research/open-discovery/PROTOCOL.md` for a real multi-agent society pilot.
+
+- [OPEN-DISC-01: simulator-driven discovery and holdout results](research/open-discovery/RESULTS.md) — existing agent society, no predefined target outcome.
