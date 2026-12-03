@@ -9,7 +9,8 @@
   },
   "bin": {
     "inquiry": "./cli.mjs",
-    "inquiry-discover": "./discovery-cli.mjs"
+    "inquiry-discover": "./discovery-cli.mjs",
+    "inquiry-socratic": "./socratic-cli.mjs"
   },
   "scripts": {
     "test": "node --test"
