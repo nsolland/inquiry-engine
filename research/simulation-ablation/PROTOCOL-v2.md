@@ -1,0 +1,5 @@
+# SIM-ABL-02 — allocation robustness pilot
+
+Separate exploratory cohort, triggered by SIM-ABL-01 pump simulation failure at its first discovery call (five returned perspectives instead of three). SIM-ABL-01 remains unchanged and its failures remain part of the record. No outcome score was available from that failed arm. This cohort is not pooled with SIM-ABL-01.
+
+Same questions, scoring, model, call allocation and treatment/control difference as SIM-ABL-01. Use the first two predetermined cases (pump, learning), not chosen on outcome. Normalize valid response arrays by keeping their first three perspectives/ideas/challenges and first two scenarios/test plans; insufficient arrays or invalid retained records fail. This is deterministic, arm-independent truncation, not an outcome-based retry. Exactly ten pipeline calls and one common selection call for each complete arm. All raw outputs retained. No empirical or statistical generalization claimed. This variant addresses execution robustness, not benchmark ceiling, unequal realized tokens or constructed oracle validity.

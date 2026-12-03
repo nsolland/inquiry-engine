@@ -1,0 +1,1439 @@
+{
+  "schemaVersion": "simulation-ablation-pilot.v1",
+  "protocolDigest": "e7e4b4ed2f9b5aa878c2ccc8d083a3e2cc9cd9d003c618c33dff8a9d1ff79d48",
+  "casesDigest": "2ffa33dc2c60aa2a956f1e884d2572e8607dc109a85d92db236e7cda8b4f35a8",
+  "model": "deepseek/deepseek-v4-flash",
+  "pairs": [
+    {
+      "caseId": "pump",
+      "results": [
+        {
+          "caseId": "pump",
+          "arm": "simulation",
+          "startedAt": "2026-12-03T22:14:24.595Z",
+          "completedAt": "2026-12-03T22:14:27.789Z",
+          "calls": 1,
+          "usage": [
+            {
+              "prompt_tokens": 234,
+              "completion_tokens": 85,
+              "total_tokens": 319,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00005454,
+              "cost_details": {
+                "source": "openrouter_cost_floor",
+                "floor_applied": true,
+                "rate_source": "openrouter_catalog"
+              }
+            }
+          ],
+          "selected": null,
+          "score": null,
+          "failure": "Error: Fixed allocation violated at discover"
+        },
+        {
+          "caseId": "pump",
+          "arm": "direct",
+          "startedAt": "2026-12-03T22:14:24.712Z",
+          "completedAt": "2026-12-03T22:15:33.675Z",
+          "calls": 6,
+          "usage": [
+            {
+              "prompt_tokens": 234,
+              "completion_tokens": 66,
+              "total_tokens": 300,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00004941,
+              "cost_details": {
+                "source": "openrouter_cost_floor",
+                "floor_applied": true,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 294,
+              "completion_tokens": 553,
+              "total_tokens": 847,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 512,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.000126,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 297,
+              "completion_tokens": 55,
+              "total_tokens": 352,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.000054945,
+              "cost_details": {
+                "source": "openrouter_cost_floor",
+                "floor_applied": true,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 293,
+              "completion_tokens": 853,
+              "total_tokens": 1146,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 776,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00017991,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 292,
+              "completion_tokens": 63,
+              "total_tokens": 355,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00003762,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 875,
+              "completion_tokens": 4096,
+              "total_tokens": 4971,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 4096,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00081603,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            }
+          ],
+          "selected": null,
+          "score": null,
+          "failure": "Error: Truncated output"
+        }
+      ]
+    },
+    {
+      "caseId": "learning",
+      "results": [
+        {
+          "caseId": "learning",
+          "arm": "direct",
+          "startedAt": "2026-12-03T22:14:24.714Z",
+          "completedAt": "2026-12-03T22:16:19.738Z",
+          "calls": 11,
+          "usage": [
+            {
+              "prompt_tokens": 237,
+              "completion_tokens": 1633,
+              "total_tokens": 1870,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 1569,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00031527,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 302,
+              "completion_tokens": 614,
+              "total_tokens": 916,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 558,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.0001377,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 305,
+              "completion_tokens": 63,
+              "total_tokens": 368,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00003879,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 301,
+              "completion_tokens": 980,
+              "total_tokens": 1281,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 914,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00020349,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 300,
+              "completion_tokens": 56,
+              "total_tokens": 356,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00003708,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 873,
+              "completion_tokens": 2195,
+              "total_tokens": 3068,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 1968,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00047367,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 954,
+              "completion_tokens": 3716,
+              "total_tokens": 4670,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 3515,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00192478,
+              "cost_details": {
+                "source": "openrouter_cost_floor",
+                "floor_applied": true,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 879,
+              "completion_tokens": 1236,
+              "total_tokens": 2115,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 863,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00030159,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 1815,
+              "completion_tokens": 1137,
+              "total_tokens": 2952,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 918,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00036801,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 492,
+              "completion_tokens": 345,
+              "total_tokens": 837,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00010638,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 459,
+              "completion_tokens": 16,
+              "total_tokens": 475,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.000066285,
+              "cost_details": {
+                "source": "openrouter_cost_floor",
+                "floor_applied": true,
+                "rate_source": "openrouter_catalog"
+              }
+            }
+          ],
+          "selected": [
+            "P5",
+            "P2",
+            "P4"
+          ],
+          "score": {
+            "first": 2,
+            "joint": 2,
+            "ceiling": 2,
+            "reachesCeiling": true
+          },
+          "failure": null
+        },
+        {
+          "caseId": "learning",
+          "arm": "simulation",
+          "startedAt": "2026-12-03T22:14:24.716Z",
+          "completedAt": "2026-12-03T22:16:16.270Z",
+          "calls": 11,
+          "usage": [
+            {
+              "prompt_tokens": 237,
+              "completion_tokens": 1850,
+              "total_tokens": 2087,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 1791,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00035433,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 297,
+              "completion_tokens": 56,
+              "total_tokens": 353,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00003681,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 300,
+              "completion_tokens": 62,
+              "total_tokens": 362,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00003816,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 296,
+              "completion_tokens": 1308,
+              "total_tokens": 1604,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 1238,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00026208,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 295,
+              "completion_tokens": 48,
+              "total_tokens": 343,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00003519,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 841,
+              "completion_tokens": 313,
+              "total_tokens": 1154,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00013203,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 841,
+              "completion_tokens": 2605,
+              "total_tokens": 3446,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 2339,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00054459,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 841,
+              "completion_tokens": 167,
+              "total_tokens": 1008,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00010575,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 1613,
+              "completion_tokens": 216,
+              "total_tokens": 1829,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00018405,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 570,
+              "completion_tokens": 3975,
+              "total_tokens": 4545,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 4167,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.0020274,
+              "cost_details": {
+                "source": "openrouter_cost_floor",
+                "floor_applied": true,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 448,
+              "completion_tokens": 2277,
+              "total_tokens": 2725,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 2260,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00045018,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            }
+          ],
+          "selected": [
+            "P5",
+            "P2",
+            "P3"
+          ],
+          "score": {
+            "first": 2,
+            "joint": 2,
+            "ceiling": 2,
+            "reachesCeiling": true
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "caseId": "inventory",
+      "results": [
+        {
+          "caseId": "inventory",
+          "arm": "simulation",
+          "startedAt": "2026-12-03T22:14:24.717Z",
+          "completedAt": "2026-12-03T22:15:33.101Z",
+          "calls": 6,
+          "usage": [
+            {
+              "prompt_tokens": 203,
+              "completion_tokens": 989,
+              "total_tokens": 1192,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 907,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00019629,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 278,
+              "completion_tokens": 764,
+              "total_tokens": 1042,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 695,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00016254,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 281,
+              "completion_tokens": 67,
+              "total_tokens": 348,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00003735,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 277,
+              "completion_tokens": 988,
+              "total_tokens": 1265,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 925,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00020277,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 276,
+              "completion_tokens": 1175,
+              "total_tokens": 1451,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 1118,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00023634,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 843,
+              "completion_tokens": 2150,
+              "total_tokens": 2993,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 1979,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00046287,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            }
+          ],
+          "selected": null,
+          "score": null,
+          "failure": "Error: Invalid assumptions"
+        },
+        {
+          "caseId": "inventory",
+          "arm": "direct",
+          "startedAt": "2026-12-03T22:14:24.728Z",
+          "completedAt": "2026-12-03T22:16:19.077Z",
+          "calls": 11,
+          "usage": [
+            {
+              "prompt_tokens": 203,
+              "completion_tokens": 1219,
+              "total_tokens": 1422,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 1166,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00023769,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 257,
+              "completion_tokens": 502,
+              "total_tokens": 759,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 439,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00011349,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 260,
+              "completion_tokens": 62,
+              "total_tokens": 322,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00003456,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 256,
+              "completion_tokens": 904,
+              "total_tokens": 1160,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 849,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.000283928,
+              "cost_details": {
+                "source": "openrouter_cost_floor",
+                "floor_applied": true,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 255,
+              "completion_tokens": 54,
+              "total_tokens": 309,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.000049005,
+              "cost_details": {
+                "source": "openrouter_cost_floor",
+                "floor_applied": true,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 826,
+              "completion_tokens": 704,
+              "total_tokens": 1530,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 501,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00020106,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 821,
+              "completion_tokens": 189,
+              "total_tokens": 1010,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00010791,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 831,
+              "completion_tokens": 2929,
+              "total_tokens": 3760,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 2714,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00060201,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 1475,
+              "completion_tokens": 918,
+              "total_tokens": 2393,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 731,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.000456,
+              "cost_details": {
+                "source": "openrouter_cost_floor",
+                "floor_applied": true,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 433,
+              "completion_tokens": 1901,
+              "total_tokens": 2334,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 1579,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.000582529,
+              "cost_details": {
+                "source": "openrouter_cost_floor",
+                "floor_applied": true,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 414,
+              "completion_tokens": 16,
+              "total_tokens": 430,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00004014,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            }
+          ],
+          "selected": [
+            "P2",
+            "P3",
+            "P4"
+          ],
+          "score": {
+            "first": 0.8112781244591328,
+            "joint": 2,
+            "ceiling": 0.8112781244591328,
+            "reachesCeiling": true
+          },
+          "failure": null
+        }
+      ]
+    },
+    {
+      "caseId": "thermal",
+      "results": [
+        {
+          "caseId": "thermal",
+          "arm": "direct",
+          "startedAt": "2026-12-03T22:14:24.732Z",
+          "completedAt": "2026-12-03T22:15:13.415Z",
+          "calls": 6,
+          "usage": [
+            {
+              "prompt_tokens": 278,
+              "completion_tokens": 3176,
+              "total_tokens": 3454,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 4048,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00160746,
+              "cost_details": {
+                "source": "openrouter_cost_floor",
+                "floor_applied": true,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 242,
+              "completion_tokens": 536,
+              "total_tokens": 778,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 487,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00011826,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 245,
+              "completion_tokens": 497,
+              "total_tokens": 742,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 428,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.000170485,
+              "cost_details": {
+                "source": "openrouter_cost_floor",
+                "floor_applied": true,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 241,
+              "completion_tokens": 49,
+              "total_tokens": 290,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.000045765,
+              "cost_details": {
+                "source": "openrouter_cost_floor",
+                "floor_applied": true,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 240,
+              "completion_tokens": 54,
+              "total_tokens": 294,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00003132,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 875,
+              "completion_tokens": 4096,
+              "total_tokens": 4971,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 4822,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00210925,
+              "cost_details": {
+                "source": "openrouter_cost_floor",
+                "floor_applied": true,
+                "rate_source": "openrouter_catalog"
+              }
+            }
+          ],
+          "selected": null,
+          "score": null,
+          "failure": "Error: Truncated output"
+        },
+        {
+          "caseId": "thermal",
+          "arm": "simulation",
+          "startedAt": "2026-12-03T22:14:24.737Z",
+          "completedAt": "2026-12-03T22:15:12.493Z",
+          "calls": 6,
+          "usage": [
+            {
+              "prompt_tokens": 278,
+              "completion_tokens": 1611,
+              "total_tokens": 1889,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 2065,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00082496,
+              "cost_details": {
+                "source": "openrouter_cost_floor",
+                "floor_applied": true,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 244,
+              "completion_tokens": 825,
+              "total_tokens": 1069,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 764,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00017046,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 247,
+              "completion_tokens": 61,
+              "total_tokens": 308,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00003321,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 322,
+              "completion_tokens": 2154,
+              "total_tokens": 2476,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 2687,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00109954,
+              "cost_details": {
+                "source": "openrouter_cost_floor",
+                "floor_applied": true,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 242,
+              "completion_tokens": 447,
+              "total_tokens": 689,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 389,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00010224,
+              "cost_details": {
+                "source": "openrouter_list",
+                "floor_applied": false,
+                "rate_source": "openrouter_catalog"
+              }
+            },
+            {
+              "prompt_tokens": 898,
+              "completion_tokens": 4096,
+              "total_tokens": 4994,
+              "prompt_tokens_details": {
+                "cached_tokens": 0,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 4568,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              },
+              "cost": 0.00211086,
+              "cost_details": {
+                "source": "openrouter_cost_floor",
+                "floor_applied": true,
+                "rate_source": "openrouter_catalog"
+              }
+            }
+          ],
+          "selected": null,
+          "score": null,
+          "failure": "Error: Truncated output"
+        }
+      ]
+    }
+  ],
+  "completePairs": 1,
+  "contrast": [
+    {
+      "caseId": "learning",
+      "first": 0,
+      "joint": 0
+    }
+  ],
+  "meanFirstDelta": 0,
+  "meanJointDelta": 0,
+  "claim": "EXPLORATORY_SYNTHETIC_PILOT",
+  "receiptDigest": "069db33fc3af6360cda78813de504c96cdffdaaa95a4fcd1bd7a2eeacbd2d2e2"
+}

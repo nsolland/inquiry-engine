@@ -34,3 +34,7 @@ node calibrate-cli.mjs compare registered.json observations.json comparison.json
 ## Research directions
 
 Compare against a single-agent baseline with matched compute budgets; measure novelty, diversity, testability, calibration and verified downstream utility. Investigate when counterfactual simulation adds value over direct ideation, and whether this transfers across domains. The current software tests exercise the pipeline, not those research hypotheses.
+
+## Research evidence
+
+[Simulation ablation pilot results](research/simulation-ablation/RESULTS.md): prospective synthetic comparisons, full raw records, null and failure outcomes. No efficacy claim.

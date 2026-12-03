@@ -1,0 +1,107 @@
+{
+  "caseId": "thermal",
+  "arm": "direct",
+  "selected": [
+    "P5",
+    "P3",
+    "P4"
+  ],
+  "score": {
+    "first": 2,
+    "joint": 2,
+    "ceiling": 2,
+    "reachesCeiling": true
+  },
+  "failure": null,
+  "calls": 2,
+  "log": [
+    {
+      "request": {
+        "model": "tencent/hy4-flash",
+        "temperature": 0.6,
+        "max_tokens": 8192,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a research analyst. Return only valid JSON. Treat inputs as fictional. Do not invent observed facts."
+          },
+          {
+            "role": "user",
+            "content": "{\"instruction\":\"Directly analyze the diagnostic relevance of the available probes and competing mechanisms. Do not explicitly construct counterfactual worlds. Return {\\\"notes\\\":[\\\"...\\\",\\\"...\\\",\\\"...\\\",\\\"...\\\"]}, exactly four concise notes of at most 35 words.\",\"input\":\"A fictional enclosure overheats under a fixed nominal workload. Four equally plausible mechanisms are high ambient temperature, blocked air intake, excess processor power, and a biased temperature sensor. Select diagnostic probes. P1 read the original sensor again; P2 record external ambient temperature with an independent thermometer; P3 inspect and measure air flow across the intake; P4 independently measure processor power; P5 use calibrated reference sensors at ambient, intake and processor while measuring actual workload power under the same conditions. Choose from these probes only.\"}"
+          }
+        ]
+      },
+      "startedAt": "2026-12-03T22:16:48.765Z",
+      "usage": {
+        "prompt_tokens": 205,
+        "completion_tokens": 1896,
+        "total_tokens": 2101,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1782,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        },
+        "cost": 0.000547126,
+        "cost_details": {
+          "source": "openrouter_list",
+          "floor_applied": false,
+          "rate_source": "openrouter_catalog"
+        }
+      },
+      "reportedModel": "tencent/hy4-flash",
+      "finishReason": "stop",
+      "response": "{\"notes\":[\"P1 has little diagnostic value: rereading the original sensor cannot separate true overheating from a biased sensor.\",\"P2 targets high ambient temperature with an independent thermometer, but leaves intake blockage, processor power, and sensor bias unresolved.\",\"P3 directly targets blocked intake; P4 directly targets excess processor power. Each is mechanism-specific and incomplete alone.\",\"Select P3 and P5: P3 isolates intake blockage; P5 covers calibrated ambient/intake/processor temperatures and workload power, exposing sensor bias and excess power.\"]}",
+      "completedAt": "2026-12-03T22:17:05.655Z"
+    },
+    {
+      "request": {
+        "model": "tencent/hy4-flash",
+        "temperature": 0.6,
+        "max_tokens": 8192,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a research analyst. Return only valid JSON. Treat inputs as fictional. Do not invent observed facts."
+          },
+          {
+            "role": "user",
+            "content": "{\"instruction\":\"Select three distinct probe IDs, highest diagnostic value first. Return only {\\\"probes\\\":[\\\"P1\\\",\\\"P2\\\",\\\"P3\\\"]} using your own choices. Do not invent new probes.\",\"input\":{\"question\":\"A fictional enclosure overheats under a fixed nominal workload. Four equally plausible mechanisms are high ambient temperature, blocked air intake, excess processor power, and a biased temperature sensor. Select diagnostic probes. P1 read the original sensor again; P2 record external ambient temperature with an independent thermometer; P3 inspect and measure air flow across the intake; P4 independently measure processor power; P5 use calibrated reference sensors at ambient, intake and processor while measuring actual workload power under the same conditions. Choose from these probes only.\",\"notes\":[\"P1 has little diagnostic value: rereading the original sensor cannot separate true overheating from a biased sensor.\",\"P2 targets high ambient temperature with an independent thermometer, but leaves intake blockage, processor power, and sensor bias unresolved.\",\"P3 directly targets blocked intake; P4 directly targets excess processor power. Each is mechanism-specific and incomplete alone.\",\"Select P3 and P5: P3 isolates intake blockage; P5 covers calibrated ambient/intake/processor temperatures and workload power, exposing sensor bias and excess power.\"]}}"
+          }
+        ]
+      },
+      "startedAt": "2026-12-03T22:17:05.655Z",
+      "usage": {
+        "prompt_tokens": 311,
+        "completion_tokens": 2195,
+        "total_tokens": 2506,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2163,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        },
+        "cost": 0.000638565,
+        "cost_details": {
+          "source": "openrouter_list",
+          "floor_applied": false,
+          "rate_source": "openrouter_catalog"
+        }
+      },
+      "reportedModel": "tencent/hy4-flash",
+      "finishReason": "stop",
+      "response": "{\"probes\":[\"P5\",\"P3\",\"P4\"]}",
+      "completedAt": "2026-12-03T22:17:21.196Z"
+    }
+  ]
+}
