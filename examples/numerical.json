@@ -1,0 +1,14 @@
+{
+  "question": "What could reduce book loss without surveillance?",
+  "cycles": 1,
+  "maxCalls": 15,
+  "numericalScenarios": [{
+    "schemaVersion": "parallel-futures.v1", "scenarioId": "library-example", "seed": 42,
+    "assumptions": ["Illustrative invented counts, not observed data"],
+    "initialState": {"lostBooks": 20}, "scoreWeights": {"lostBooks": -1},
+    "branches": [
+      {"branchId": "baseline", "label": "Baseline", "speculative": true, "assumptions": ["No intervention"], "actions": [{"actionId": "a", "metric": "lostBooks", "delta": 0, "reason": "No change"}]},
+      {"branchId": "reminder", "label": "Reminder", "speculative": true, "assumptions": ["Assume six fewer losses"], "actions": [{"actionId": "b", "metric": "lostBooks", "delta": -6, "uncertainty": 2, "reason": "Hypothetical effect"}]}
+    ]
+  }]
+}

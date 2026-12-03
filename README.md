@@ -1,0 +1,36 @@
+# Inquiry Engine
+
+An open, domain-neutral pipeline for exploring questions through perspective discovery, divergent ideation, counterfactual simulation, falsification and prospective experiments. Inspired by Synapse Factory and Research Factory, REHT Research Group.
+
+**Simulation is not evidence.** Model-generated scenarios are hypotheses, not observed outcomes. The CLI does not execute experiments, certify conclusions or claim independent respondents. User-supplied observations are explicitly unverified. Feedback to creative generation consists of hypothetical consequences and open questions, not scores or rejection. A receipt records request and response hashes, model identity and lineage. It is an integrity check, not a signature or scientific validation.
+
+Node 22+, no dependencies. `npm test` uses a synthetic fixture; it is not a live model evaluation.
+
+```sh
+export INQUIRY_BASE_URL=https://your-openai-compatible-provider/v1
+export INQUIRY_MODEL=your-model
+export INQUIRY_API_KEY=your-key # if required
+printf '%s\n' '{"question":"How could a small library reduce book loss without surveillance?","cycles":1,"maxCalls":15}' > input.json
+node cli.mjs input.json run-001
+```
+
+The endpoint receives the question, context and intermediate outputs; use a trusted endpoint and do not supply sensitive data. One cycle uses 10–13 model calls. The program stops on malformed outputs or budget exhaustion; no fake fallback. `run.json` holds the trace and `handoff.json` carries the speculative ideas for a separate evaluator. Additional cycles and prior receipts (`priorRun` in the input) permit iterative investigation. Real experiments and observation collection remain external. Prediction registration and comparison with external measurements are available (see below). Empirical validation of the method itself remains open.
+
+MIT license. Contributions welcome.
+
+## Numerical scenarios and calibration
+
+An optional `numericalScenarios` array accepts the existing `parallel-futures.v1` schema (see `examples/numerical.json`). The simulator propagates explicit assumptions, additive effects and seeded uncertainty. It is a scenario calculator, not a learned world model. Scores are not returned to the creative stages.
+
+Register predictions *before* collecting measurements:
+
+```sh
+node calibrate-cli.mjs freeze run-001/run.json predictions.json registered.json
+node calibrate-cli.mjs compare registered.json observations.json comparison.json
+```
+
+`predictions.json` is an array of `{ "testId": "<id from run.json>", "metric": "loss", "unit": "books", "predicted": 12, "tolerance": 2 }`. The observations array contains `{ "testId": "<same id>", "metric": "loss", "unit": "books", "measured": 15, "source": "<measurement record>", "observedAt": "<ISO timestamp>" }`. Registration and source claims are user-supplied, not independently verified. Missing measurements are reported and units must match. The comparison records errors; it does not establish a causal mechanism or automatically retrain a model.
+
+## Research directions
+
+Compare against a single-agent baseline with matched compute budgets; measure novelty, diversity, testability, calibration and verified downstream utility. Investigate when counterfactual simulation adds value over direct ideation, and whether this transfers across domains. The current software tests exercise the pipeline, not those research hypotheses.
