@@ -4,7 +4,21 @@ An open, domain-neutral pipeline for exploring questions through perspective dis
 
 **Simulation is not evidence.** Model-generated scenarios are hypotheses, not observed outcomes. The CLI does not execute experiments, certify conclusions or claim independent respondents. User-supplied observations are explicitly unverified. Feedback to creative generation consists of hypothetical consequences and open questions, not scores or rejection. A receipt records request and response hashes, model identity and lineage. It is an integrity check, not a signature or scientific validation.
 
-Node 22+, no dependencies. `npm test` uses a synthetic fixture; it is not a live model evaluation.
+## Start here offline
+
+With Git and Node.js 22+, run this from a clean checkout of the [v0.1.0 source release](https://github.com/rrglab/inquiry-engine/releases/tag/v0.1.0). No package install, credentials or network calls are needed after cloning.
+
+```sh
+git clone --branch v0.1.0 --depth 1 https://github.com/rrglab/inquiry-engine.git
+cd inquiry-engine
+npm test
+```
+
+These tests use synthetic fixtures; they do not evaluate a live model or establish real-world outcomes. **AI agent?** Read [AGENTS.md](AGENTS.md) for the offline entry point and handling rules.
+
+## Optional live model run
+
+Run this only after approving the provider, data and call budget. The selected endpoint receives the question, context and intermediate outputs. Use a trusted provider and non-sensitive inputs. Calls may incur charges.
 
 ```sh
 export INQUIRY_BASE_URL=https://your-openai-compatible-provider/v1
