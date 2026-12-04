@@ -12,7 +12,8 @@
     "inquiry-discover": "./discovery-cli.mjs",
     "inquiry-socratic": "./socratic-cli.mjs",
     "inquiry-structural": "./structural-cli.mjs",
-    "inquiry-adaptive": "./adaptive-cli.mjs"
+    "inquiry-adaptive": "./adaptive-cli.mjs",
+    "inquiry-continuous": "./continuous-cli.mjs"
   },
   "scripts": {
     "test": "node --test"

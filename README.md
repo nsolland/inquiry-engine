@@ -92,3 +92,15 @@ node adaptive-cli.mjs config.json new-output-directory
 See `research/adaptive/config.example.json`. Probability, utility and cost assumptions are explicit inputs; no empirical calibration or Nash equilibrium claim. The simulator adapter is trusted local code, and all decisions are research-only. The original society source remains private. The game is a bounded representation of strategic learning and unawareness, not unrestricted discovery of new actions.
 
 - [Structural and adaptive inquiry results](research/adaptive/RESULTS.md) — generated actor mechanisms, strategic awareness, and research allocation.
+
+## Continuous inquiry
+
+`inquiry-continuous` feeds holdout observations back into the next research allocation, proposes a revised executable feedback rule, tests the old rule as a matched control and permits actors to compose new actions outside the initial registry. The action generator is bounded to a numerical composition space. The scheduler uses an explicitly heuristic update to the Timewise probability model and protects one of three rounds for open exploration. See `research/continuous/config.example.json`; the source and completed structural receipt must be supplied locally.
+
+```sh
+node continuous-cli.mjs config.json new-output-directory
+```
+
+The model-generated structural receipt is optional; a validated mechanism can instead be declared directly. Revised mechanisms and replicated metric families are simulator-specific hypotheses, not established improvements or real-world discoveries.
+
+- [Continuous feedback pilot](research/continuous/RESULTS.md) — matched fixed/adaptive allocation, rule controls and action invention.
