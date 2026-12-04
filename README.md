@@ -104,3 +104,15 @@ node continuous-cli.mjs config.json new-output-directory
 The model-generated structural receipt is optional; a validated mechanism can instead be declared directly. Revised mechanisms and replicated metric families are simulator-specific hypotheses, not established improvements or real-world discoveries.
 
 - [Continuous feedback pilot](research/continuous/RESULTS.md) — matched fixed/adaptive allocation, rule controls and action invention.
+
+## Functional inverse of Timewise
+
+`inquiry-inverse` takes replicated observations as input and constructs new, initially unpriced executable intervention alternatives. The regular Timewise assessment can then evaluate the enlarged decision space once utilities are explicitly supplied. Action-set expansion value and information value are separate quantities: a new option can increase immediate expected utility while reducing the value of additional information.
+
+```sh
+node inverse-cli.mjs config.json new-output-directory
+```
+
+See `research/inverse/config.example.json`. The current inverse constructor generates single-hook ablations from observed metric families using the society adapter's declared hooks. No invented probabilities or utility are assigned to untested alternatives. This is functional inversion, not a mathematical inverse of EVSI. Keep simulator findings and external evidence separate.
+
+- [Functional inverse pilot results](research/inverse/RESULTS.md) — observation-derived alternatives and matched followup menus.
