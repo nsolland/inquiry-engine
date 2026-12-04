@@ -1,0 +1,1730 @@
+{
+  "id": "ADAPT-02",
+  "status": "COMPLETED",
+  "sourceReceiptDigest": "c91833f68ed2f75b4a4e7480905e41ef836d9916acc938287d5f576f1332a629",
+  "adapterId": "samfunn-0-v3:b5d11f6855d7c6c567ef3efb663294e42633cb77a25e140537266968b84249cb:structural-hooks-v1",
+  "structuralReceiptDigest": "274d04fcd01c5a352671a5f874c3b5d0d17ec27dfa9f5620cf3921fc2c45c10b",
+  "runs": 16,
+  "calls": 0,
+  "allocation": {
+    "selected": [
+      {
+        "id": "learning",
+        "reason": "POSITIVE_NET_EVSI"
+      },
+      {
+        "id": "open_awareness",
+        "reason": "PROTECTED_OPEN_EXPLORATION"
+      }
+    ],
+    "known": [
+      {
+        "id": "learning",
+        "assumptionSource": "Illustrative prospective decision model, not fitted probabilities or measured utility.",
+        "assessment": {
+          "choice": "INVESTIGATE",
+          "immediateChoice": "ABSTAIN",
+          "immediateExpectedUtility": 0,
+          "grossEvsi": 7,
+          "netEvsi": 6,
+          "informationGainBits": 0.3901596952835996,
+          "informationFeasible": true,
+          "posteriorChoices": [
+            {
+              "signal": "difference",
+              "probability": 0.5,
+              "posterior": [
+                0.85,
+                0.15
+              ],
+              "action": "prioritize"
+            },
+            {
+              "signal": "no_difference",
+              "probability": 0.5,
+              "posterior": [
+                0.15,
+                0.85
+              ],
+              "action": "defer"
+            }
+          ],
+          "status": "CONDITIONAL_ON_DECLARED_ASSUMPTIONS",
+          "executionAuthorized": false
+        }
+      },
+      {
+        "id": "all_actions",
+        "assumptionSource": "Illustrative alternative with higher stipulated cost, not empirical estimate.",
+        "assessment": {
+          "choice": "INVESTIGATE",
+          "immediateChoice": "ABSTAIN",
+          "immediateExpectedUtility": 0,
+          "grossEvsi": 4,
+          "netEvsi": 2,
+          "informationGainBits": 0.1187091007693073,
+          "informationFeasible": true,
+          "posteriorChoices": [
+            {
+              "signal": "difference",
+              "probability": 0.5,
+              "posterior": [
+                0.7,
+                0.3
+              ],
+              "action": "prioritize"
+            },
+            {
+              "signal": "no_difference",
+              "probability": 0.5,
+              "posterior": [
+                0.3,
+                0.7
+              ],
+              "action": "defer"
+            }
+          ],
+          "status": "CONDITIONAL_ON_DECLARED_ASSUMPTIONS",
+          "executionAuthorized": false
+        }
+      }
+    ],
+    "unknown": [
+      {
+        "id": "open_awareness",
+        "value": null
+      }
+    ],
+    "unusedSlots": 0,
+    "status": "RESEARCH_ALLOCATION_ONLY",
+    "executionAuthorized": false
+  },
+  "mechanism": {
+    "actorType": "sector_collective",
+    "relationType": "member_of",
+    "membership": {
+      "field": "coverage",
+      "operator": "gte",
+      "threshold": 0.3
+    },
+    "state": [
+      {
+        "name": "collective_trust",
+        "initial": 0.5,
+        "update": [
+          "add",
+          "collective_trust",
+          [
+            "mul",
+            0.05,
+            "mean_trust"
+          ]
+        ]
+      },
+      {
+        "name": "collective_effort",
+        "initial": 0.5,
+        "update": [
+          "add",
+          "collective_effort",
+          [
+            "mul",
+            0.1,
+            "mean_contributions"
+          ]
+        ]
+      }
+    ],
+    "effects": {
+      "acceptance": [
+        "mul",
+        0.1,
+        "collective_trust"
+      ],
+      "success": [
+        "mul",
+        0.05,
+        "collective_effort"
+      ],
+      "effort": [
+        "mul",
+        0.03,
+        "collective_effort"
+      ]
+    }
+  },
+  "rounds": [
+    {
+      "id": "learning",
+      "challenge": null,
+      "revision": null,
+      "nominations": [
+        {
+          "metric": "projectSuccess:early",
+          "effect": -0.125,
+          "consistency": 1,
+          "diffs": [
+            -0.04999999999999982,
+            -0.20000000000000018
+          ],
+          "normalized": 0.6249999999999994
+        },
+        {
+          "metric": "projects:change",
+          "effect": 0.050000000000000044,
+          "consistency": 1,
+          "diffs": [
+            4.440892098500626e-16,
+            0.09999999999999964
+          ],
+          "normalized": 0.3333333333333338
+        },
+        {
+          "metric": "projects:late",
+          "effect": 0.050000000000000044,
+          "consistency": 1,
+          "diffs": [
+            0.050000000000000266,
+            0.04999999999999982
+          ],
+          "normalized": 0.25
+        },
+        {
+          "metric": "blocked:late",
+          "effect": -0.049999999999999996,
+          "consistency": 1,
+          "diffs": [
+            -0.05,
+            -0.04999999999999999
+          ],
+          "normalized": 0.24999999999999997
+        },
+        {
+          "metric": "output:early",
+          "effect": -7.633333599409525,
+          "consistency": 1,
+          "diffs": [
+            -5.862121388424384,
+            -9.404545810394666
+          ],
+          "normalized": 0.24197610881506953
+        }
+      ],
+      "validation": [
+        {
+          "metric": "projectSuccess:early",
+          "discovery": {
+            "metric": "projectSuccess:early",
+            "effect": -0.125,
+            "consistency": 1,
+            "diffs": [
+              -0.04999999999999982,
+              -0.20000000000000018
+            ],
+            "normalized": 0.6249999999999994
+          },
+          "holdout": {
+            "effect": -0.09999999999999987,
+            "consistency": 1,
+            "diffs": [
+              -0.10000000000000009,
+              -0.09999999999999964
+            ]
+          },
+          "pass": true
+        },
+        {
+          "metric": "projects:change",
+          "discovery": {
+            "metric": "projects:change",
+            "effect": 0.050000000000000044,
+            "consistency": 1,
+            "diffs": [
+              4.440892098500626e-16,
+              0.09999999999999964
+            ],
+            "normalized": 0.3333333333333338
+          },
+          "holdout": {
+            "effect": 0,
+            "consistency": 1,
+            "diffs": [
+              0,
+              0
+            ]
+          },
+          "pass": false
+        },
+        {
+          "metric": "projects:late",
+          "discovery": {
+            "metric": "projects:late",
+            "effect": 0.050000000000000044,
+            "consistency": 1,
+            "diffs": [
+              0.050000000000000266,
+              0.04999999999999982
+            ],
+            "normalized": 0.25
+          },
+          "holdout": {
+            "effect": 0,
+            "consistency": 1,
+            "diffs": [
+              0,
+              0
+            ]
+          },
+          "pass": false
+        },
+        {
+          "metric": "blocked:late",
+          "discovery": {
+            "metric": "blocked:late",
+            "effect": -0.049999999999999996,
+            "consistency": 1,
+            "diffs": [
+              -0.05,
+              -0.04999999999999999
+            ],
+            "normalized": 0.24999999999999997
+          },
+          "holdout": {
+            "effect": 0,
+            "consistency": 1,
+            "diffs": [
+              0,
+              0
+            ]
+          },
+          "pass": false
+        },
+        {
+          "metric": "output:early",
+          "discovery": {
+            "metric": "output:early",
+            "effect": -7.633333599409525,
+            "consistency": 1,
+            "diffs": [
+              -5.862121388424384,
+              -9.404545810394666
+            ],
+            "normalized": 0.24197610881506953
+          },
+          "holdout": {
+            "effect": -6.024788353721249,
+            "consistency": 1,
+            "diffs": [
+              -7.130590269651293,
+              -4.9189864377912045
+            ]
+          },
+          "pass": true
+        }
+      ],
+      "observations": [
+        {
+          "phase": "discovery",
+          "pairs": [
+            {
+              "seed": 130001,
+              "rows": [
+                {
+                  "mode": "fixed",
+                  "metrics": {
+                    "coverage:early": 0.9885512515403947,
+                    "coverage:late": 0.927779623849361,
+                    "coverage:change": -0.060771627691033725,
+                    "rights:early": 1.5,
+                    "rights:late": 0,
+                    "rights:change": -1.5,
+                    "gini:early": 0.2901527060156199,
+                    "gini:late": 0.5760361605656288,
+                    "gini:change": 0.2858834545500089,
+                    "trust:early": 0.7787579828280743,
+                    "trust:late": 0.7656989828185308,
+                    "trust:change": -0.01305900000954352,
+                    "output:early": 957.3359557469075,
+                    "output:late": 4778.888565910465,
+                    "output:change": 3821.552610163558,
+                    "projects:early": 3.6,
+                    "projects:late": 3.9,
+                    "projects:change": 0.2999999999999998,
+                    "projectSuccess:early": 3.15,
+                    "projectSuccess:late": 2.85,
+                    "projectSuccess:change": -0.2999999999999998,
+                    "blocked:early": 0.4,
+                    "blocked:late": 0.1,
+                    "blocked:change": -0.30000000000000004,
+                    "participation:early": 0.09000000000000001,
+                    "participation:late": 0.09750000000000003,
+                    "participation:change": 0.0075000000000000205,
+                    "treasury:early": 1422.1333456779207,
+                    "treasury:late": 1441.5365346493045,
+                    "treasury:change": 19.40318897138377,
+                    "marketValue:early": 326.3822191240289,
+                    "marketValue:late": 225.8641343116421,
+                    "marketValue:change": -100.5180848123868
+                  },
+                  "game": {
+                    "rounds": 60,
+                    "meanPayoff": 0.7482355499999992,
+                    "discoveries": 0,
+                    "actionsUsed": [
+                      "mobilize"
+                    ],
+                    "finalAwareness": [
+                      [
+                        "mobilize",
+                        "restrain"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain"
+                      ]
+                    ]
+                  },
+                  "structural": {
+                    "new_actor:active_share": 1,
+                    "new_relation:mean_members": 30,
+                    "new_state:collective_trust": 1,
+                    "new_state:collective_effort": 1
+                  },
+                  "trajectoryHash": "155971c9c058591a83323690ed79fccf7e16f6a1d44ec7862eba2ad3c992e752",
+                  "traceDigest": "39954d739642cc6bc9499b840112b518a429873f08299df4ca03d86cf40fd1fa",
+                  "gameTraceDigest": "c43054b515f4db7f72225be256ee185d1f3ff3cfa02a0c46dbe20c2a5e5dee25"
+                },
+                {
+                  "mode": "learn",
+                  "metrics": {
+                    "coverage:early": 0.9886335151621788,
+                    "coverage:late": 0.9280422053758806,
+                    "coverage:change": -0.06059130978629823,
+                    "rights:early": 1.5,
+                    "rights:late": 0,
+                    "rights:change": -1.5,
+                    "gini:early": 0.29092075530624256,
+                    "gini:late": 0.5758632606248694,
+                    "gini:change": 0.2849425053186268,
+                    "trust:early": 0.7788981126662382,
+                    "trust:late": 0.7687580415597282,
+                    "trust:change": -0.010140071106510051,
+                    "output:early": 951.4738343584831,
+                    "output:late": 4640.239038275667,
+                    "output:change": 3688.7652039171835,
+                    "projects:early": 3.65,
+                    "projects:late": 3.95,
+                    "projects:change": 0.30000000000000027,
+                    "projectSuccess:early": 3.1,
+                    "projectSuccess:late": 2.6,
+                    "projectSuccess:change": -0.5,
+                    "blocked:early": 0.35,
+                    "blocked:late": 0.05,
+                    "blocked:change": -0.3,
+                    "participation:early": 0.09125000000000003,
+                    "participation:late": 0.11708333333333332,
+                    "participation:change": 0.02583333333333329,
+                    "treasury:early": 1424.416446411376,
+                    "treasury:late": 1445.8254287378127,
+                    "treasury:change": 21.40898232643667,
+                    "marketValue:early": 326.7920917410558,
+                    "marketValue:late": 226.33228689673751,
+                    "marketValue:change": -100.45980484431828
+                  },
+                  "game": {
+                    "rounds": 60,
+                    "meanPayoff": 0.7522064875000002,
+                    "discoveries": 0,
+                    "actionsUsed": [
+                      "mobilize",
+                      "restrain"
+                    ],
+                    "finalAwareness": [
+                      [
+                        "mobilize",
+                        "restrain"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain"
+                      ]
+                    ]
+                  },
+                  "structural": {
+                    "new_actor:active_share": 1,
+                    "new_relation:mean_members": 30,
+                    "new_state:collective_trust": 1,
+                    "new_state:collective_effort": 1
+                  },
+                  "trajectoryHash": "12fe57c238056cdb2b0732b2b43e31b5f3627145feeaa64ad973ff5676701bc9",
+                  "traceDigest": "b591b22952a0badd57c45e4abd36a9e62d563b84dc777db50064b1d582aac391",
+                  "gameTraceDigest": "584a4dadb1165a2fc45817023dd2ccc2e11021a90a04bd0b07302c7acfda04b0"
+                }
+              ]
+            },
+            {
+              "seed": 130002,
+              "rows": [
+                {
+                  "mode": "fixed",
+                  "metrics": {
+                    "coverage:early": 0.9906962448205064,
+                    "coverage:late": 0.9341109245036238,
+                    "coverage:change": -0.05658532031688268,
+                    "rights:early": 0,
+                    "rights:late": 0,
+                    "rights:change": 0,
+                    "gini:early": 0.3024148116575264,
+                    "gini:late": 0.5613298594646333,
+                    "gini:change": 0.25891504780710695,
+                    "trust:early": 0.779136128385158,
+                    "trust:late": 0.7677095179406851,
+                    "trust:change": -0.011426610444472907,
+                    "output:early": 983.0196495085371,
+                    "output:late": 4855.6746816027535,
+                    "output:change": 3872.6550320942165,
+                    "projects:early": 3.4,
+                    "projects:late": 3.75,
+                    "projects:change": 0.3500000000000001,
+                    "projectSuccess:early": 3.25,
+                    "projectSuccess:late": 2.95,
+                    "projectSuccess:change": -0.2999999999999998,
+                    "blocked:early": 0.6,
+                    "blocked:late": 0.25,
+                    "blocked:change": -0.35,
+                    "participation:early": 0.08500000000000002,
+                    "participation:late": 0.09375000000000001,
+                    "participation:change": 0.008749999999999994,
+                    "treasury:early": 1399.2390571669157,
+                    "treasury:late": 1414.122097223107,
+                    "treasury:change": 14.883040056191248,
+                    "marketValue:early": 322.06530300394394,
+                    "marketValue:late": 228.08059915131048,
+                    "marketValue:change": -93.98470385263346
+                  },
+                  "game": {
+                    "rounds": 60,
+                    "meanPayoff": 0.7364158499999999,
+                    "discoveries": 0,
+                    "actionsUsed": [
+                      "mobilize"
+                    ],
+                    "finalAwareness": [
+                      [
+                        "mobilize",
+                        "restrain"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain"
+                      ]
+                    ]
+                  },
+                  "structural": {
+                    "new_actor:active_share": 1,
+                    "new_relation:mean_members": 30,
+                    "new_state:collective_trust": 1,
+                    "new_state:collective_effort": 1
+                  },
+                  "trajectoryHash": "18ea556d5968f0184888cc99422d526ceafb43e29f41a6a021fc9245d5c718a3",
+                  "traceDigest": "23705839adca4bccefb959bafd5781a63495bf6035436c9e8347f528bcb04b90",
+                  "gameTraceDigest": "cd2dc8b0ac3703f0366df139da367e4996740930d8eeba680b95715e62a55f8a"
+                },
+                {
+                  "mode": "learn",
+                  "metrics": {
+                    "coverage:early": 0.9906732206707345,
+                    "coverage:late": 0.9322151630254831,
+                    "coverage:change": -0.05845805764525136,
+                    "rights:early": 0,
+                    "rights:late": 0,
+                    "rights:change": 0,
+                    "gini:early": 0.3020262058701581,
+                    "gini:late": 0.5642439107497115,
+                    "gini:change": 0.26221770487955337,
+                    "trust:early": 0.779054114995897,
+                    "trust:late": 0.7636063898105077,
+                    "trust:change": -0.015447725185389394,
+                    "output:early": 973.6151036981424,
+                    "output:late": 4896.411118367448,
+                    "output:change": 3922.7960146693054,
+                    "projects:early": 3.35,
+                    "projects:late": 3.8,
+                    "projects:change": 0.44999999999999973,
+                    "projectSuccess:early": 3.05,
+                    "projectSuccess:late": 3.4,
+                    "projectSuccess:change": 0.3500000000000001,
+                    "blocked:early": 0.65,
+                    "blocked:late": 0.2,
+                    "blocked:change": -0.45,
+                    "participation:early": 0.08375000000000002,
+                    "participation:late": 0.07666666666666666,
+                    "participation:change": -0.007083333333333358,
+                    "treasury:early": 1402.8670077073734,
+                    "treasury:late": 1415.3837165641503,
+                    "treasury:change": 12.516708856776859,
+                    "marketValue:early": 322.77632186966673,
+                    "marketValue:late": 227.3601863627338,
+                    "marketValue:change": -95.41613550693293
+                  },
+                  "game": {
+                    "rounds": 60,
+                    "meanPayoff": 0.8089620791666657,
+                    "discoveries": 0,
+                    "actionsUsed": [
+                      "restrain",
+                      "mobilize"
+                    ],
+                    "finalAwareness": [
+                      [
+                        "mobilize",
+                        "restrain"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain"
+                      ]
+                    ]
+                  },
+                  "structural": {
+                    "new_actor:active_share": 1,
+                    "new_relation:mean_members": 30,
+                    "new_state:collective_trust": 1,
+                    "new_state:collective_effort": 1
+                  },
+                  "trajectoryHash": "7b4461fee0d14a2c0e205f2811362455de54bf72351b99ee1938e218178c2f48",
+                  "traceDigest": "ac1b6a678a4e4cd68cbb52ccad9e03c57cd6c3fa224853e20dacf5157e667cfb",
+                  "gameTraceDigest": "81146f886cf37d07c017172147fd93edb93770307e69d8dfd2192fc92c2d84e7"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "holdout",
+          "pairs": [
+            {
+              "seed": 140001,
+              "rows": [
+                {
+                  "mode": "fixed",
+                  "metrics": {
+                    "coverage:early": 0.9830938658560706,
+                    "coverage:late": 0.9289576979299932,
+                    "coverage:change": -0.05413616792607745,
+                    "rights:early": 3.3,
+                    "rights:late": 0,
+                    "rights:change": -3.3,
+                    "gini:early": 0.31472119863412856,
+                    "gini:late": 0.5941086456374044,
+                    "gini:change": 0.27938744700327584,
+                    "trust:early": 0.7739325403093631,
+                    "trust:late": 0.7629314895006655,
+                    "trust:change": -0.011001050808697621,
+                    "output:early": 945.0378245014815,
+                    "output:late": 4592.339766748986,
+                    "output:change": 3647.3019422475045,
+                    "projects:early": 3.5,
+                    "projects:late": 3.95,
+                    "projects:change": 0.4500000000000002,
+                    "projectSuccess:early": 3.1,
+                    "projectSuccess:late": 3.25,
+                    "projectSuccess:change": 0.1499999999999999,
+                    "blocked:early": 0.5,
+                    "blocked:late": 0.05,
+                    "blocked:change": -0.45,
+                    "participation:early": 0.08750000000000001,
+                    "participation:late": 0.09875000000000003,
+                    "participation:change": 0.011250000000000024,
+                    "treasury:early": 1413.3921642058049,
+                    "treasury:late": 1279.4411259327117,
+                    "treasury:change": -133.95103827309322,
+                    "marketValue:early": 327.2129680732576,
+                    "marketValue:late": 227.93080750780558,
+                    "marketValue:change": -99.28216056545205
+                  },
+                  "game": {
+                    "rounds": 60,
+                    "meanPayoff": 0.7596497591954019,
+                    "discoveries": 0,
+                    "actionsUsed": [
+                      "mobilize"
+                    ],
+                    "finalAwareness": [
+                      [
+                        "mobilize",
+                        "restrain"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain"
+                      ]
+                    ]
+                  },
+                  "structural": {
+                    "new_actor:active_share": 1,
+                    "new_relation:mean_members": 30,
+                    "new_state:collective_trust": 1,
+                    "new_state:collective_effort": 1
+                  },
+                  "trajectoryHash": "7077a6269e7c1e5ec79633e4ea0dfaf059e6176f197211d0df922aa1e8a8b2f6",
+                  "traceDigest": "290b0ecb48c8eae69f270fe9598bc83f71b3ccb9a299d55191a372d02d77d448",
+                  "gameTraceDigest": "5be70ccdd5930ca38fa00ea1531d606a5811b1126b100f49533e430a8fb9ad63"
+                },
+                {
+                  "mode": "learn",
+                  "metrics": {
+                    "coverage:early": 0.9830761918735526,
+                    "coverage:late": 0.9273793697715546,
+                    "coverage:change": -0.055696822101998,
+                    "rights:early": 3.3,
+                    "rights:late": 0,
+                    "rights:change": -3.3,
+                    "gini:early": 0.31352207603610194,
+                    "gini:late": 0.5954843690874113,
+                    "gini:change": 0.2819622930513094,
+                    "trust:early": 0.7739347062759774,
+                    "trust:late": 0.7620486261158267,
+                    "trust:change": -0.011886080160150692,
+                    "output:early": 937.9072342318302,
+                    "output:late": 4494.464442802964,
+                    "output:change": 3556.5572085711337,
+                    "projects:early": 3.5,
+                    "projects:late": 3.95,
+                    "projects:change": 0.4500000000000002,
+                    "projectSuccess:early": 3,
+                    "projectSuccess:late": 3.05,
+                    "projectSuccess:change": 0.04999999999999982,
+                    "blocked:early": 0.5,
+                    "blocked:late": 0.05,
+                    "blocked:change": -0.45,
+                    "participation:early": 0.08750000000000001,
+                    "participation:late": 0.09875000000000003,
+                    "participation:change": 0.011250000000000024,
+                    "treasury:early": 1417.0340218499357,
+                    "treasury:late": 1303.697092577675,
+                    "treasury:change": -113.3369292722607,
+                    "marketValue:early": 327.65816398229083,
+                    "marketValue:late": 227.7060479590004,
+                    "marketValue:change": -99.95211602329044
+                  },
+                  "game": {
+                    "rounds": 60,
+                    "meanPayoff": 0.7733308241379302,
+                    "discoveries": 0,
+                    "actionsUsed": [
+                      "mobilize",
+                      "restrain"
+                    ],
+                    "finalAwareness": [
+                      [
+                        "mobilize",
+                        "restrain"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain"
+                      ]
+                    ]
+                  },
+                  "structural": {
+                    "new_actor:active_share": 1,
+                    "new_relation:mean_members": 30,
+                    "new_state:collective_trust": 1,
+                    "new_state:collective_effort": 1
+                  },
+                  "trajectoryHash": "5f8e7564d6ceedb49430d71b08e9a3f6639a42cb015e60c9f790743adeb40210",
+                  "traceDigest": "744b3a372b5138ba62579965fc5b4f1af409b492a3db3ab47c5e0ba2723027d8",
+                  "gameTraceDigest": "5e8cdbcc4af8db7f32ce6fc4bad2249d36b2e4a570fa1fb3f2a61cf901306cf5"
+                }
+              ]
+            },
+            {
+              "seed": 140002,
+              "rows": [
+                {
+                  "mode": "fixed",
+                  "metrics": {
+                    "coverage:early": 0.9914076610914476,
+                    "coverage:late": 0.9196585468564946,
+                    "coverage:change": -0.071749114234953,
+                    "rights:early": 0.35,
+                    "rights:late": 0,
+                    "rights:change": -0.35,
+                    "gini:early": 0.2965785380866136,
+                    "gini:late": 0.5969389967938532,
+                    "gini:change": 0.3003604587072396,
+                    "trust:early": 0.7797068631739179,
+                    "trust:late": 0.7578593701129553,
+                    "trust:change": -0.021847493060962564,
+                    "output:early": 939.009285788619,
+                    "output:late": 4977.829802582904,
+                    "output:change": 4038.8205167942856,
+                    "projects:early": 3.45,
+                    "projects:late": 3.95,
+                    "projects:change": 0.5,
+                    "projectSuccess:early": 3.05,
+                    "projectSuccess:late": 3.15,
+                    "projectSuccess:change": 0.10000000000000009,
+                    "blocked:early": 0.55,
+                    "blocked:late": 0.05,
+                    "blocked:change": -0.5,
+                    "participation:early": 0.08583333333333334,
+                    "participation:late": 0.09916666666666671,
+                    "participation:change": 0.013333333333333364,
+                    "treasury:early": 1422.319810640383,
+                    "treasury:late": 1354.002639840804,
+                    "treasury:change": -68.31717079957889,
+                    "marketValue:early": 330.89305699901286,
+                    "marketValue:late": 224.16905398497073,
+                    "marketValue:change": -106.72400301404213
+                  },
+                  "game": {
+                    "rounds": 60,
+                    "meanPayoff": 0.7591930333333327,
+                    "discoveries": 0,
+                    "actionsUsed": [
+                      "mobilize"
+                    ],
+                    "finalAwareness": [
+                      [
+                        "mobilize",
+                        "restrain"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain"
+                      ]
+                    ]
+                  },
+                  "structural": {
+                    "new_actor:active_share": 1,
+                    "new_relation:mean_members": 30,
+                    "new_state:collective_trust": 1,
+                    "new_state:collective_effort": 1
+                  },
+                  "trajectoryHash": "2796ddc89ba7de314247c89f4db7db6907d67153fd5d5068d4ac7c39a30ffd11",
+                  "traceDigest": "111ec4e113001eedd221670237179981bfcddc9d016a456050d117aa4198c5d2",
+                  "gameTraceDigest": "25114b6c57a70d5f352ff2e5ed6b1ef471a1b78bf978563bae9378551c31a530"
+                },
+                {
+                  "mode": "learn",
+                  "metrics": {
+                    "coverage:early": 0.9914391187972118,
+                    "coverage:late": 0.9208374586063395,
+                    "coverage:change": -0.07060166019087233,
+                    "rights:early": 0.35,
+                    "rights:late": 0,
+                    "rights:change": -0.35,
+                    "gini:early": 0.2968531966459806,
+                    "gini:late": 0.5953094440538853,
+                    "gini:change": 0.2984562474079047,
+                    "trust:early": 0.7797331312638303,
+                    "trust:late": 0.7588133870315698,
+                    "trust:change": -0.020919744232260507,
+                    "output:early": 934.0902993508278,
+                    "output:late": 4877.9299938603845,
+                    "output:change": 3943.8396945095565,
+                    "projects:early": 3.45,
+                    "projects:late": 3.95,
+                    "projects:change": 0.5,
+                    "projectSuccess:early": 2.95,
+                    "projectSuccess:late": 2.95,
+                    "projectSuccess:change": 0,
+                    "blocked:early": 0.55,
+                    "blocked:late": 0.05,
+                    "blocked:change": -0.5,
+                    "participation:early": 0.08583333333333334,
+                    "participation:late": 0.09916666666666671,
+                    "participation:change": 0.013333333333333364,
+                    "treasury:early": 1425.4778129912643,
+                    "treasury:late": 1391.449244135152,
+                    "treasury:change": -34.028568856112315,
+                    "marketValue:early": 331.36602398307497,
+                    "marketValue:late": 224.84488907456506,
+                    "marketValue:change": -106.52113490850991
+                  },
+                  "game": {
+                    "rounds": 60,
+                    "meanPayoff": 0.7689291291666659,
+                    "discoveries": 0,
+                    "actionsUsed": [
+                      "mobilize",
+                      "restrain"
+                    ],
+                    "finalAwareness": [
+                      [
+                        "mobilize",
+                        "restrain"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain"
+                      ]
+                    ]
+                  },
+                  "structural": {
+                    "new_actor:active_share": 1,
+                    "new_relation:mean_members": 30,
+                    "new_state:collective_trust": 1,
+                    "new_state:collective_effort": 1
+                  },
+                  "trajectoryHash": "028655881e38cdf45bcf7d12aa3dd9f1ad6a1717c048f439ab7e4990d340525c",
+                  "traceDigest": "04a50ea1d25e076fb72d5614b81347f49c1f82016d51889a93b158b646c2349a",
+                  "gameTraceDigest": "9329fe8ae5543028f16e322ad8c6378f33bc548dd03cb1b4537148a834647aa5"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open_awareness",
+      "challenge": null,
+      "revision": null,
+      "nominations": [
+        {
+          "metric": "projectSuccess:early",
+          "effect": 0.04999999999999982,
+          "consistency": 1,
+          "diffs": [
+            0.04999999999999982,
+            0.04999999999999982
+          ],
+          "normalized": 1
+        },
+        {
+          "metric": "marketValue:early",
+          "effect": -0.14898181650079323,
+          "consistency": 1,
+          "diffs": [
+            -0.08279769870705422,
+            -0.21516593429453224
+          ],
+          "normalized": 0.6924042924790216
+        },
+        {
+          "metric": "projectSuccess:change",
+          "effect": -0.07499999999999996,
+          "consistency": 1,
+          "diffs": [
+            -0.04999999999999982,
+            -0.10000000000000009
+          ],
+          "normalized": 0.3750000000000003
+        },
+        {
+          "metric": "gini:late",
+          "effect": 0.00027412951275690434,
+          "consistency": 1,
+          "diffs": [
+            0.00017118545381111794,
+            0.00037707357170269074
+          ],
+          "normalized": 0.22102676548564623
+        }
+      ],
+      "validation": [
+        {
+          "metric": "projectSuccess:early",
+          "discovery": {
+            "metric": "projectSuccess:early",
+            "effect": 0.04999999999999982,
+            "consistency": 1,
+            "diffs": [
+              0.04999999999999982,
+              0.04999999999999982
+            ],
+            "normalized": 1
+          },
+          "holdout": {
+            "effect": 0.050000000000000044,
+            "consistency": 0.5,
+            "diffs": [
+              0.10000000000000009,
+              0
+            ]
+          },
+          "pass": false
+        },
+        {
+          "metric": "marketValue:early",
+          "discovery": {
+            "metric": "marketValue:early",
+            "effect": -0.14898181650079323,
+            "consistency": 1,
+            "diffs": [
+              -0.08279769870705422,
+              -0.21516593429453224
+            ],
+            "normalized": 0.6924042924790216
+          },
+          "holdout": {
+            "effect": -0.34480137693628876,
+            "consistency": 1,
+            "diffs": [
+              -0.6777477107154937,
+              -0.011855043157083855
+            ]
+          },
+          "pass": true
+        },
+        {
+          "metric": "projectSuccess:change",
+          "discovery": {
+            "metric": "projectSuccess:change",
+            "effect": -0.07499999999999996,
+            "consistency": 1,
+            "diffs": [
+              -0.04999999999999982,
+              -0.10000000000000009
+            ],
+            "normalized": 0.3750000000000003
+          },
+          "holdout": {
+            "effect": -0.050000000000000044,
+            "consistency": 0.5,
+            "diffs": [
+              -0.10000000000000009,
+              0
+            ]
+          },
+          "pass": false
+        },
+        {
+          "metric": "gini:late",
+          "discovery": {
+            "metric": "gini:late",
+            "effect": 0.00027412951275690434,
+            "consistency": 1,
+            "diffs": [
+              0.00017118545381111794,
+              0.00037707357170269074
+            ],
+            "normalized": 0.22102676548564623
+          },
+          "holdout": {
+            "effect": -0.0027683110652975684,
+            "consistency": 1,
+            "diffs": [
+              -0.0037951904551223326,
+              -0.0017414316754728043
+            ]
+          },
+          "pass": false
+        }
+      ],
+      "observations": [
+        {
+          "phase": "discovery",
+          "pairs": [
+            {
+              "seed": 130003,
+              "rows": [
+                {
+                  "mode": "learn",
+                  "metrics": {
+                    "coverage:early": 0.9889831321211272,
+                    "coverage:late": 0.9289340639138022,
+                    "coverage:change": -0.06004906820732503,
+                    "rights:early": 2.55,
+                    "rights:late": 0,
+                    "rights:change": -2.55,
+                    "gini:early": 0.285506518237182,
+                    "gini:late": 0.6018063959670797,
+                    "gini:change": 0.31629987772989776,
+                    "trust:early": 0.7778152934363206,
+                    "trust:late": 0.7670147340555867,
+                    "trust:change": -0.010800559380733876,
+                    "output:early": 879.6489091660585,
+                    "output:late": 4607.397192692607,
+                    "output:change": 3727.748283526548,
+                    "projects:early": 3.55,
+                    "projects:late": 3.9,
+                    "projects:change": 0.3500000000000001,
+                    "projectSuccess:early": 2.7,
+                    "projectSuccess:late": 3.3,
+                    "projectSuccess:change": 0.5999999999999996,
+                    "blocked:early": 0.45,
+                    "blocked:late": 0.1,
+                    "blocked:change": -0.35,
+                    "participation:early": 0.08875000000000001,
+                    "participation:late": 0.09750000000000003,
+                    "participation:change": 0.008750000000000022,
+                    "treasury:early": 1435.9131488187925,
+                    "treasury:late": 1573.364540941144,
+                    "treasury:change": 137.45139212235154,
+                    "marketValue:early": 332.5776881980963,
+                    "marketValue:late": 225.1054399276915,
+                    "marketValue:change": -107.47224827040483
+                  },
+                  "game": {
+                    "rounds": 60,
+                    "meanPayoff": 0.7417331624999994,
+                    "discoveries": 0,
+                    "actionsUsed": [
+                      "restrain",
+                      "mobilize"
+                    ],
+                    "finalAwareness": [
+                      [
+                        "mobilize",
+                        "restrain"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain"
+                      ]
+                    ]
+                  },
+                  "structural": {
+                    "new_actor:active_share": 1,
+                    "new_relation:mean_members": 30,
+                    "new_state:collective_trust": 1,
+                    "new_state:collective_effort": 1
+                  },
+                  "trajectoryHash": "128b8bc7329558a33ffaae194c5a9038f5bd3973a5b6f99bee5648e2117260cb",
+                  "traceDigest": "20f54a929fcc83c708dc6ea12f7019560cfe5145dfab251bd37c29969977be8b",
+                  "gameTraceDigest": "3ea484453596233a3d0693b0acd88b71791aeb4cdc91d3b7295c3362393a1c87"
+                },
+                {
+                  "mode": "discover",
+                  "metrics": {
+                    "coverage:early": 0.9889175494035232,
+                    "coverage:late": 0.9289286788165247,
+                    "coverage:change": -0.05998887058699842,
+                    "rights:early": 2.55,
+                    "rights:late": 0,
+                    "rights:change": -2.55,
+                    "gini:early": 0.28468565928435374,
+                    "gini:late": 0.6019775814208909,
+                    "gini:change": 0.3172919221365371,
+                    "trust:early": 0.7777851809924592,
+                    "trust:late": 0.7672198922028468,
+                    "trust:change": -0.010565288789612381,
+                    "output:early": 881.0465489875612,
+                    "output:late": 4614.139234776523,
+                    "output:change": 3733.0926857889617,
+                    "projects:early": 3.55,
+                    "projects:late": 3.95,
+                    "projects:change": 0.40000000000000036,
+                    "projectSuccess:early": 2.75,
+                    "projectSuccess:late": 3.3,
+                    "projectSuccess:change": 0.5499999999999998,
+                    "blocked:early": 0.45,
+                    "blocked:late": 0.05,
+                    "blocked:change": -0.4,
+                    "participation:early": 0.08875000000000001,
+                    "participation:late": 0.09875000000000003,
+                    "participation:change": 0.010000000000000023,
+                    "treasury:early": 1434.9906942766615,
+                    "treasury:late": 1570.6825629833027,
+                    "treasury:change": 135.69186870664112,
+                    "marketValue:early": 332.49489049938927,
+                    "marketValue:late": 225.1022711537913,
+                    "marketValue:change": -107.39261934559798
+                  },
+                  "game": {
+                    "rounds": 60,
+                    "meanPayoff": 0.7391740774999991,
+                    "discoveries": 4,
+                    "actionsUsed": [
+                      "restrain",
+                      "mobilize",
+                      "coordinate"
+                    ],
+                    "finalAwareness": [
+                      [
+                        "mobilize",
+                        "restrain",
+                        "coordinate"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain",
+                        "coordinate"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain",
+                        "coordinate"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain",
+                        "coordinate"
+                      ]
+                    ]
+                  },
+                  "structural": {
+                    "new_actor:active_share": 1,
+                    "new_relation:mean_members": 30,
+                    "new_state:collective_trust": 1,
+                    "new_state:collective_effort": 1
+                  },
+                  "trajectoryHash": "4d6fc8507750e958b1afabd45de2079ede8ecca0daf6dbd830f90455f6367968",
+                  "traceDigest": "691d34a800463a46450c67ea2bc6a1ff104dcde41d1336864fb19ed5a7de3ba9",
+                  "gameTraceDigest": "f4bb27818f6fd74bb98efe07e434c16383919f34358a64a500fd06fa46c36159"
+                }
+              ]
+            },
+            {
+              "seed": 130004,
+              "rows": [
+                {
+                  "mode": "learn",
+                  "metrics": {
+                    "coverage:early": 0.9908821557546033,
+                    "coverage:late": 0.924250734433666,
+                    "coverage:change": -0.06663142132093725,
+                    "rights:early": 0,
+                    "rights:late": 0,
+                    "rights:change": 0,
+                    "gini:early": 0.3127177616644343,
+                    "gini:late": 0.6007373265940396,
+                    "gini:change": 0.28801956492960523,
+                    "trust:early": 0.7793875353492558,
+                    "trust:late": 0.7620799320530997,
+                    "trust:change": -0.017307603296156104,
+                    "output:early": 915.6187656316512,
+                    "output:late": 4599.051076799127,
+                    "output:change": 3683.432311167476,
+                    "projects:early": 3.3,
+                    "projects:late": 3.9,
+                    "projects:change": 0.6000000000000001,
+                    "projectSuccess:early": 2.7,
+                    "projectSuccess:late": 3.2,
+                    "projectSuccess:change": 0.5,
+                    "blocked:early": 0.7,
+                    "blocked:late": 0.1,
+                    "blocked:change": -0.6,
+                    "participation:early": 0.0825,
+                    "participation:late": 0.09750000000000003,
+                    "participation:change": 0.015000000000000027,
+                    "treasury:early": 1425.1653500273987,
+                    "treasury:late": 1402.0249710016344,
+                    "treasury:change": -23.140379025764332,
+                    "marketValue:early": 332.6742272953038,
+                    "marketValue:late": 227.4506286832528,
+                    "marketValue:change": -105.223598612051
+                  },
+                  "game": {
+                    "rounds": 60,
+                    "meanPayoff": 0.7323242624999988,
+                    "discoveries": 0,
+                    "actionsUsed": [
+                      "mobilize",
+                      "restrain"
+                    ],
+                    "finalAwareness": [
+                      [
+                        "mobilize",
+                        "restrain"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain"
+                      ]
+                    ]
+                  },
+                  "structural": {
+                    "new_actor:active_share": 1,
+                    "new_relation:mean_members": 30,
+                    "new_state:collective_trust": 1,
+                    "new_state:collective_effort": 1
+                  },
+                  "trajectoryHash": "e00d90231a3017bce6ddc386117b85e1e4843208f9d986e20caa762031e80834",
+                  "traceDigest": "8aca3bbf27d82dfd9d664e68ba8721adc95774d5317f36f36272521a425cc6b6",
+                  "gameTraceDigest": "2b8fe8271373793e3a6410e7331d5801f8cf471c4df2ddbb2a46a14685171eac"
+                },
+                {
+                  "mode": "discover",
+                  "metrics": {
+                    "coverage:early": 0.9907497901982651,
+                    "coverage:late": 0.9241861207398177,
+                    "coverage:change": -0.0665636694584475,
+                    "rights:early": 0,
+                    "rights:late": 0,
+                    "rights:change": 0,
+                    "gini:early": 0.31293751359092026,
+                    "gini:late": 0.6011144001657422,
+                    "gini:change": 0.288176886574822,
+                    "trust:early": 0.7793368978316754,
+                    "trust:late": 0.7619459472297259,
+                    "trust:change": -0.017390950601949506,
+                    "output:early": 918.0724384861151,
+                    "output:late": 4590.668738239563,
+                    "output:change": 3672.596299753448,
+                    "projects:early": 3.3,
+                    "projects:late": 3.9,
+                    "projects:change": 0.6000000000000001,
+                    "projectSuccess:early": 2.75,
+                    "projectSuccess:late": 3.15,
+                    "projectSuccess:change": 0.3999999999999999,
+                    "blocked:early": 0.7,
+                    "blocked:late": 0.1,
+                    "blocked:change": -0.6,
+                    "participation:early": 0.0825,
+                    "participation:late": 0.09750000000000003,
+                    "participation:change": 0.015000000000000027,
+                    "treasury:early": 1424.3197758927859,
+                    "treasury:late": 1395.7240226002798,
+                    "treasury:change": -28.59575329250606,
+                    "marketValue:early": 332.4590613610093,
+                    "marketValue:late": 227.46704520395005,
+                    "marketValue:change": -104.99201615705923
+                  },
+                  "game": {
+                    "rounds": 60,
+                    "meanPayoff": 0.7272236499999989,
+                    "discoveries": 4,
+                    "actionsUsed": [
+                      "mobilize",
+                      "restrain",
+                      "coordinate"
+                    ],
+                    "finalAwareness": [
+                      [
+                        "mobilize",
+                        "restrain",
+                        "coordinate"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain",
+                        "coordinate"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain",
+                        "coordinate"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain",
+                        "coordinate"
+                      ]
+                    ]
+                  },
+                  "structural": {
+                    "new_actor:active_share": 1,
+                    "new_relation:mean_members": 30,
+                    "new_state:collective_trust": 1,
+                    "new_state:collective_effort": 1
+                  },
+                  "trajectoryHash": "1fd5f2444e35b6918e2fa00f92f33677cfc3c1e31091a33ca89c75b721dcb6ed",
+                  "traceDigest": "16de106d2fed91ff60849d35b1743df7e931e164aa05927fe50b8a9b3494af5c",
+                  "gameTraceDigest": "c129c1fb8d7bebeeef5af9fe1ddb287e47d38676dadf85d635cc172e9a737845"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "phase": "holdout",
+          "pairs": [
+            {
+              "seed": 140003,
+              "rows": [
+                {
+                  "mode": "learn",
+                  "metrics": {
+                    "coverage:early": 0.9919414300938565,
+                    "coverage:late": 0.9238375251917728,
+                    "coverage:change": -0.06810390490208373,
+                    "rights:early": 0,
+                    "rights:late": 0,
+                    "rights:change": 0,
+                    "gini:early": 0.28397388210925995,
+                    "gini:late": 0.608723263139834,
+                    "gini:change": 0.3247493810305741,
+                    "trust:early": 0.7816579191177383,
+                    "trust:late": 0.7681885457774261,
+                    "trust:change": -0.013469373340312174,
+                    "output:early": 925.097216686441,
+                    "output:late": 5027.963858205539,
+                    "output:change": 4102.866641519097,
+                    "projects:early": 3.65,
+                    "projects:late": 4,
+                    "projects:change": 0.3500000000000001,
+                    "projectSuccess:early": 3.1,
+                    "projectSuccess:late": 3,
+                    "projectSuccess:change": -0.10000000000000009,
+                    "blocked:early": 0.35,
+                    "blocked:late": 0,
+                    "blocked:change": -0.35,
+                    "participation:early": 0.09125000000000001,
+                    "participation:late": 0.13333333333333333,
+                    "participation:change": 0.04208333333333332,
+                    "treasury:early": 1427.069539868706,
+                    "treasury:late": 1437.545159771685,
+                    "treasury:change": 10.475619902978906,
+                    "marketValue:early": 329.30866105605133,
+                    "marketValue:late": 223.11045596987893,
+                    "marketValue:change": -106.19820508617241
+                  },
+                  "game": {
+                    "rounds": 60,
+                    "meanPayoff": 0.7652476291666674,
+                    "discoveries": 0,
+                    "actionsUsed": [
+                      "restrain",
+                      "mobilize"
+                    ],
+                    "finalAwareness": [
+                      [
+                        "mobilize",
+                        "restrain"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain"
+                      ]
+                    ]
+                  },
+                  "structural": {
+                    "new_actor:active_share": 1,
+                    "new_relation:mean_members": 30,
+                    "new_state:collective_trust": 1,
+                    "new_state:collective_effort": 1
+                  },
+                  "trajectoryHash": "afb53ae66eb67045028b73b44177d36509bc0ad6e2e3d73ad1789590dc9b5930",
+                  "traceDigest": "c344b24da4f4bc26591545bc77381b914fae8d9e3e2aa4a03058472601579563",
+                  "gameTraceDigest": "2eec118e673e10189542b03f617f60fb4066c975be2cef18d94b716c3bfac604"
+                },
+                {
+                  "mode": "discover",
+                  "metrics": {
+                    "coverage:early": 0.9920137498396848,
+                    "coverage:late": 0.9239976095946183,
+                    "coverage:change": -0.06801614024506653,
+                    "rights:early": 0,
+                    "rights:late": 0,
+                    "rights:change": 0,
+                    "gini:early": 0.2832569542020924,
+                    "gini:late": 0.6049280726847117,
+                    "gini:change": 0.3216711184826193,
+                    "trust:early": 0.7817299766131954,
+                    "trust:late": 0.7683906199366326,
+                    "trust:change": -0.01333935667656283,
+                    "output:early": 934.0264323269503,
+                    "output:late": 5086.921442121324,
+                    "output:change": 4152.895009794373,
+                    "projects:early": 3.65,
+                    "projects:late": 4,
+                    "projects:change": 0.3500000000000001,
+                    "projectSuccess:early": 3.2,
+                    "projectSuccess:late": 3,
+                    "projectSuccess:change": -0.20000000000000018,
+                    "blocked:early": 0.35,
+                    "blocked:late": 0,
+                    "blocked:change": -0.35,
+                    "participation:early": 0.09125000000000001,
+                    "participation:late": 0.13333333333333333,
+                    "participation:change": 0.04208333333333332,
+                    "treasury:early": 1426.4149977855157,
+                    "treasury:late": 1435.6058140333814,
+                    "treasury:change": 9.190816247865769,
+                    "marketValue:early": 328.63091334533584,
+                    "marketValue:late": 222.99401291406693,
+                    "marketValue:change": -105.63690043126891
+                  },
+                  "game": {
+                    "rounds": 60,
+                    "meanPayoff": 0.7788229258333341,
+                    "discoveries": 4,
+                    "actionsUsed": [
+                      "restrain",
+                      "mobilize",
+                      "coordinate"
+                    ],
+                    "finalAwareness": [
+                      [
+                        "mobilize",
+                        "restrain",
+                        "coordinate"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain",
+                        "coordinate"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain",
+                        "coordinate"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain",
+                        "coordinate"
+                      ]
+                    ]
+                  },
+                  "structural": {
+                    "new_actor:active_share": 1,
+                    "new_relation:mean_members": 30,
+                    "new_state:collective_trust": 1,
+                    "new_state:collective_effort": 1
+                  },
+                  "trajectoryHash": "251cce4d62245f372ed89c6547bbfb06b80aa65038902fed7778f6e6b607feff",
+                  "traceDigest": "889cb09050ff516eb1296d6e3c1e03433f4dda97312e1486aa1a9f9ef5989a32",
+                  "gameTraceDigest": "3ae4e67b4fa0fc669aa9010bd480d19175fcb5be23d1ab67198b235efe0c2459"
+                }
+              ]
+            },
+            {
+              "seed": 140004,
+              "rows": [
+                {
+                  "mode": "learn",
+                  "metrics": {
+                    "coverage:early": 0.9919995615327855,
+                    "coverage:late": 0.9268423086484031,
+                    "coverage:change": -0.06515725288438234,
+                    "rights:early": 1.3,
+                    "rights:late": 0,
+                    "rights:change": -1.3,
+                    "gini:early": 0.29373259488337405,
+                    "gini:late": 0.6037521653225005,
+                    "gini:change": 0.3100195704391265,
+                    "trust:early": 0.7797681067935935,
+                    "trust:late": 0.7617014311584714,
+                    "trust:change": -0.018066675635122098,
+                    "output:early": 837.2753922569112,
+                    "output:late": 4382.057941788452,
+                    "output:change": 3544.7825495315406,
+                    "projects:early": 3.4,
+                    "projects:late": 4,
+                    "projects:change": 0.6000000000000001,
+                    "projectSuccess:early": 2.4,
+                    "projectSuccess:late": 3.25,
+                    "projectSuccess:change": 0.8500000000000001,
+                    "blocked:early": 0.6,
+                    "blocked:late": 0,
+                    "blocked:change": -0.6,
+                    "participation:early": 0.08458333333333333,
+                    "participation:late": 0.10000000000000002,
+                    "participation:change": 0.01541666666666669,
+                    "treasury:early": 1463.4013181065109,
+                    "treasury:late": 1416.5489460658714,
+                    "treasury:change": -46.852372040639466,
+                    "marketValue:early": 346.21521940933997,
+                    "marketValue:late": 229.30190747428065,
+                    "marketValue:change": -116.91331193505931
+                  },
+                  "game": {
+                    "rounds": 60,
+                    "meanPayoff": 0.7302295916666661,
+                    "discoveries": 0,
+                    "actionsUsed": [
+                      "restrain",
+                      "mobilize"
+                    ],
+                    "finalAwareness": [
+                      [
+                        "mobilize",
+                        "restrain"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain"
+                      ]
+                    ]
+                  },
+                  "structural": {
+                    "new_actor:active_share": 1,
+                    "new_relation:mean_members": 30,
+                    "new_state:collective_trust": 1,
+                    "new_state:collective_effort": 1
+                  },
+                  "trajectoryHash": "8884be93b1ebd1d533582c81b2375e76d0f95048d0d9382d23afdab03fdba373",
+                  "traceDigest": "f7901fe08d2af981b163629d6b3421ac2fa18f663d2d8615d0f37c6d6b61d683",
+                  "gameTraceDigest": "7c3a5d2e7e943c1fbe16fc15f8240be6e2571c58fddb7053ef1190b23bfda8cf"
+                },
+                {
+                  "mode": "discover",
+                  "metrics": {
+                    "coverage:early": 0.9919759737880008,
+                    "coverage:late": 0.9270883183365018,
+                    "coverage:change": -0.064887655451499,
+                    "rights:early": 1.3,
+                    "rights:late": 0,
+                    "rights:change": -1.3,
+                    "gini:early": 0.29361597329453015,
+                    "gini:late": 0.6020107336470277,
+                    "gini:change": 0.3083947603524976,
+                    "trust:early": 0.7797453673434426,
+                    "trust:late": 0.7619186032186998,
+                    "trust:change": -0.017826764124742822,
+                    "output:early": 837.3103057651249,
+                    "output:late": 4381.436397592452,
+                    "output:change": 3544.1260918273265,
+                    "projects:early": 3.4,
+                    "projects:late": 4,
+                    "projects:change": 0.6000000000000001,
+                    "projectSuccess:early": 2.4,
+                    "projectSuccess:late": 3.25,
+                    "projectSuccess:change": 0.8500000000000001,
+                    "blocked:early": 0.6,
+                    "blocked:late": 0,
+                    "blocked:change": -0.6,
+                    "participation:early": 0.08458333333333333,
+                    "participation:late": 0.10000000000000002,
+                    "participation:change": 0.01541666666666669,
+                    "treasury:early": 1463.2648400597507,
+                    "treasury:late": 1421.6084395360426,
+                    "treasury:change": -41.656400523708044,
+                    "marketValue:early": 346.2033643661829,
+                    "marketValue:late": 229.37984704333917,
+                    "marketValue:change": -116.82351732284371
+                  },
+                  "game": {
+                    "rounds": 60,
+                    "meanPayoff": 0.7287087216666658,
+                    "discoveries": 4,
+                    "actionsUsed": [
+                      "restrain",
+                      "mobilize",
+                      "coordinate"
+                    ],
+                    "finalAwareness": [
+                      [
+                        "mobilize",
+                        "restrain",
+                        "coordinate"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain",
+                        "coordinate"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain",
+                        "coordinate"
+                      ],
+                      [
+                        "mobilize",
+                        "restrain",
+                        "coordinate"
+                      ]
+                    ]
+                  },
+                  "structural": {
+                    "new_actor:active_share": 1,
+                    "new_relation:mean_members": 30,
+                    "new_state:collective_trust": 1,
+                    "new_state:collective_effort": 1
+                  },
+                  "trajectoryHash": "957d1154d28185bd535dc9ea1b70800751c6251130e11792b8a128380578af64",
+                  "traceDigest": "dfff4cdccd9b9835a741870a2070d793665c583054f0bf80acb679b208b8279d",
+                  "gameTraceDigest": "44716c5fed1e3b7cc65d002d5d0bcbf1b11031dabc9f98b1af99ce9973e73d80"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "verification": "Full local receipts and journal chains verified; all nominations and validation recomputed. Public extract omits large raw traces, retained locally.",
+  "digest": "12ad0aa89742aa3a05dd5863255ea303081df38747de39a584d161424addfbf4"
+}

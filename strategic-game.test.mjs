@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {createGame} from './strategic-game.mjs';
+const actions=[{id:'hold',scale:0},{id:'act',scale:1},{id:'new',scale:2}];
+function run(mode){const g=createGame({seed:42,players:4,mode,actions,initialActions:['hold','act'],discoveryAfter:3});for(let t=1;t<=40;t++){const c=g.choose(t);if(t<3)assert.ok(c.every(x=>!x.aware.includes('new')||mode==='full'));g.observe(c.map(x=>x.action==='new'?1:0));}return g;}
+test('agents acquire new actions from adverse outcomes and peer exposure, and learn from realized reward',()=>{const g=run('discover');assert.ok(g.summary().discoveries>=4);assert.ok(g.summary().meanPayoff>0);assert.equal(run('learn').summary().discoveries,0);assert.equal(run('learn').summary().meanPayoff,0);assert.deepEqual(g.trace,run('discover').trace);});
+test('requires observations before another decision',()=>{const g=createGame({seed:1,players:2,mode:'learn',actions,initialActions:['hold']});g.choose(1);assert.throws(()=>g.choose(2));assert.throws(()=>g.observe([1]));});

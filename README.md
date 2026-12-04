@@ -70,3 +70,25 @@ See `research/socratic/config.example.json` for a concrete adapter configuration
 This is open-ended inquiry within declared simulator capabilities, not unrestricted discovery of new physical laws. Joint interventions need subsequent isolation; a replicated result is evidence within a simulator only. The adapter registry can include structural model alternatives, and different adapters can represent different domains. New mechanisms outside that registry need a new reviewed adapter.
 
 - [Socratic inquiry pilot results](research/socratic/RESULTS.md): executed adaptive questions and preserved failed predictions.
+
+## Structural inquiry: Devil's Advocate and World Architect
+
+`inquiry-structural` extends Socratic inquiry beyond parameter changes. The critic proposes a missing entity or mechanism; the architect expresses a new actor type, membership relation, persistent state and bounded causal rules in a declarative expression language. The engine runs a baseline, inert structural ablation and coupled world on matched seeds, discovers changed observables without a fixed objective, freezes candidates, and challenges them on disjoint seeds. Negative outcomes are retained.
+
+```sh
+node structural-cli.mjs config.json new-output-directory
+```
+
+See `research/structural/config.example.json`. The included trusted adapter uses the existing private, hash-pinned Samfunn 0 V3; it requires access to that source. Model-generated mechanisms cannot execute arbitrary code. The current interpreter supports sector collectives, member selection, persistent bounded state and three project-related causal hooks; it is extensible but not an unrestricted ontology or simulator generator. Model interpretations remain unverified. New domains require reviewed adapters.
+
+## Adaptive inquiry: decision value and strategic actors
+
+`inquiry-adaptive` combines TIMEWISE-style expected value of sample information with repeated-game learning. It allocates a limited research budget to feasible positive-net-value known probes while reserving an explicit slot for unknown exploration, without assigning fabricated probabilities to unknown mechanisms. A strategic collective can change actions based on realized rewards and acquire previously unavailable, designer-registered actions via low payoff and peer exposure.
+
+```sh
+node adaptive-cli.mjs config.json new-output-directory
+```
+
+See `research/adaptive/config.example.json`. Probability, utility and cost assumptions are explicit inputs; no empirical calibration or Nash equilibrium claim. The simulator adapter is trusted local code, and all decisions are research-only. The original society source remains private. The game is a bounded representation of strategic learning and unawareness, not unrestricted discovery of new actions.
+
+- [Structural and adaptive inquiry results](research/adaptive/RESULTS.md) — generated actor mechanisms, strategic awareness, and research allocation.

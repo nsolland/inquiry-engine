@@ -10,7 +10,9 @@
   "bin": {
     "inquiry": "./cli.mjs",
     "inquiry-discover": "./discovery-cli.mjs",
-    "inquiry-socratic": "./socratic-cli.mjs"
+    "inquiry-socratic": "./socratic-cli.mjs",
+    "inquiry-structural": "./structural-cli.mjs",
+    "inquiry-adaptive": "./adaptive-cli.mjs"
   },
   "scripts": {
     "test": "node --test"
