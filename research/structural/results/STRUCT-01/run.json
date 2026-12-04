@@ -1,0 +1,349 @@
+{
+  "schemaVersion": "structural-inquiry.v1",
+  "status": "FAILED_INCOMPLETE",
+  "question": "What important form of social organization is absent from a society of individual citizens and formal institutions? Challenge the world model without prescribing a desired outcome.",
+  "adapterId": "samfunn-0-v3:b5d11f6855d7c6c567ef3efb663294e42633cb77a25e140537266968b84249cb:structural-hooks-v1",
+  "modelId": "mistralai/mistral-small-3.2-24b-instruct",
+  "calls": 2,
+  "runs": 0,
+  "rounds": [],
+  "events": [
+    {
+      "index": 0,
+      "type": "START",
+      "data": {
+        "question": "What important form of social organization is absent from a society of individual citizens and formal institutions? Challenge the world model without prescribing a desired outcome.",
+        "modelId": "mistralai/mistral-small-3.2-24b-instruct",
+        "adapterId": "samfunn-0-v3:b5d11f6855d7c6c567ef3efb663294e42633cb77a25e140537266968b84249cb:structural-hooks-v1",
+        "seedSets": [
+          {
+            "discovery": [
+              97001,
+              97002
+            ],
+            "holdout": [
+              98001,
+              98002
+            ]
+          }
+        ],
+        "maxRuns": 12,
+        "metrics": [
+          "coverage:early",
+          "coverage:late",
+          "coverage:change",
+          "rights:early",
+          "rights:late",
+          "rights:change",
+          "gini:early",
+          "gini:late",
+          "gini:change",
+          "trust:early",
+          "trust:late",
+          "trust:change",
+          "output:early",
+          "output:late",
+          "output:change",
+          "projects:early",
+          "projects:late",
+          "projects:change",
+          "projectSuccess:early",
+          "projectSuccess:late",
+          "projectSuccess:change",
+          "blocked:early",
+          "blocked:late",
+          "blocked:change",
+          "participation:early",
+          "participation:late",
+          "participation:change",
+          "treasury:early",
+          "treasury:late",
+          "treasury:change",
+          "marketValue:early",
+          "marketValue:late",
+          "marketValue:change"
+        ]
+      },
+      "previous": null,
+      "digest": "92805dede6d79891d5da6af2e0718cb3044d54ed8a1d923849fba85d344f7818"
+    },
+    {
+      "index": 1,
+      "type": "MODEL_RESPONSE",
+      "data": {
+        "stage": "devils-advocate",
+        "input": {
+          "question": "What important form of social organization is absent from a society of individual citizens and formal institutions? Challenge the world model without prescribing a desired outcome.",
+          "originalQuestion": "What important form of social organization is absent from a society of individual citizens and formal institutions? Challenge the world model without prescribing a desired outcome.",
+          "world": "Agent society: individual citizens, sectors, needs, trust, production, projects, markets, evolving institutions. No collective actors with separate persistent state or dynamic membership links in original model.",
+          "observables": [
+            "coverage:early",
+            "coverage:late",
+            "coverage:change",
+            "rights:early",
+            "rights:late",
+            "rights:change",
+            "gini:early",
+            "gini:late",
+            "gini:change",
+            "trust:early",
+            "trust:late",
+            "trust:change",
+            "output:early",
+            "output:late",
+            "output:change",
+            "projects:early",
+            "projects:late",
+            "projects:change",
+            "projectSuccess:early",
+            "projectSuccess:late",
+            "projectSuccess:change",
+            "blocked:early",
+            "blocked:late",
+            "blocked:change",
+            "participation:early",
+            "participation:late",
+            "participation:change",
+            "treasury:early",
+            "treasury:late",
+            "treasury:change",
+            "marketValue:early",
+            "marketValue:late",
+            "marketValue:change"
+          ],
+          "prior": [],
+          "spec": {
+            "description": "A new collective actor type per sector, with dynamic citizen membership links, persistent bounded state and causal rules. No money creation or arbitrary code.",
+            "membershipFields": [
+              "trust",
+              "coverage",
+              "contributions"
+            ],
+            "context": [
+              "period",
+              "sector",
+              "size",
+              "mean_trust",
+              "mean_coverage",
+              "mean_contributions",
+              "previous_success",
+              "previous_blocked",
+              "shock"
+            ],
+            "operators": {
+              "add": 2,
+              "sub": 2,
+              "mul": 2,
+              "min": 2,
+              "max": 2,
+              "gt": 2,
+              "lt": 2,
+              "if": 3
+            },
+            "limits": {
+              "actorTypes": 1,
+              "stateVariables": 4,
+              "expressionDepth": 8,
+              "acceptanceDelta": [
+                -0.25,
+                0.25
+              ],
+              "successDelta": [
+                -0.15,
+                0.15
+              ],
+              "effortDelta": [
+                -0.08,
+                0.08
+              ]
+            },
+            "schema": {
+              "actorType": "identifier",
+              "relationType": "identifier",
+              "membership": {
+                "field": "trust|coverage|contributions",
+                "operator": "gte|lte",
+                "threshold": "number"
+              },
+              "state": [
+                {
+                  "name": "identifier",
+                  "initial": "number 0..1",
+                  "update": "expression"
+                }
+              ],
+              "effects": {
+                "acceptance": "expression",
+                "success": "expression",
+                "effort": "expression"
+              }
+            }
+          },
+          "instruction": "Identify an omitted entity, relationship or mechanism that could invalidate the current world model. Do not predict a preferred outcome. Return exactly {assumption:string,missingMechanism:string,alternativeQuestion:string}. Be concrete and concise."
+        },
+        "result": {
+          "assumption": "Society's structure is fully explained by individuals and formal institutions.",
+          "missingMechanism": "Dynamic collective actors with persistent state and evolving membership.",
+          "alternativeQuestion": "How do persistent collective actors with dynamic membership impact societal outcomes?"
+        }
+      },
+      "previous": "92805dede6d79891d5da6af2e0718cb3044d54ed8a1d923849fba85d344f7818",
+      "digest": "104494b1ed1a163f1476980156f7a59c07a2fe760d1b3df18792c75737955b88"
+    },
+    {
+      "index": 2,
+      "type": "MODEL_RESPONSE",
+      "data": {
+        "stage": "world-architect",
+        "input": {
+          "question": "What important form of social organization is absent from a society of individual citizens and formal institutions? Challenge the world model without prescribing a desired outcome.",
+          "originalQuestion": "What important form of social organization is absent from a society of individual citizens and formal institutions? Challenge the world model without prescribing a desired outcome.",
+          "world": "Agent society: individual citizens, sectors, needs, trust, production, projects, markets, evolving institutions. No collective actors with separate persistent state or dynamic membership links in original model.",
+          "observables": [
+            "coverage:early",
+            "coverage:late",
+            "coverage:change",
+            "rights:early",
+            "rights:late",
+            "rights:change",
+            "gini:early",
+            "gini:late",
+            "gini:change",
+            "trust:early",
+            "trust:late",
+            "trust:change",
+            "output:early",
+            "output:late",
+            "output:change",
+            "projects:early",
+            "projects:late",
+            "projects:change",
+            "projectSuccess:early",
+            "projectSuccess:late",
+            "projectSuccess:change",
+            "blocked:early",
+            "blocked:late",
+            "blocked:change",
+            "participation:early",
+            "participation:late",
+            "participation:change",
+            "treasury:early",
+            "treasury:late",
+            "treasury:change",
+            "marketValue:early",
+            "marketValue:late",
+            "marketValue:change"
+          ],
+          "prior": [],
+          "spec": {
+            "description": "A new collective actor type per sector, with dynamic citizen membership links, persistent bounded state and causal rules. No money creation or arbitrary code.",
+            "membershipFields": [
+              "trust",
+              "coverage",
+              "contributions"
+            ],
+            "context": [
+              "period",
+              "sector",
+              "size",
+              "mean_trust",
+              "mean_coverage",
+              "mean_contributions",
+              "previous_success",
+              "previous_blocked",
+              "shock"
+            ],
+            "operators": {
+              "add": 2,
+              "sub": 2,
+              "mul": 2,
+              "min": 2,
+              "max": 2,
+              "gt": 2,
+              "lt": 2,
+              "if": 3
+            },
+            "limits": {
+              "actorTypes": 1,
+              "stateVariables": 4,
+              "expressionDepth": 8,
+              "acceptanceDelta": [
+                -0.25,
+                0.25
+              ],
+              "successDelta": [
+                -0.15,
+                0.15
+              ],
+              "effortDelta": [
+                -0.08,
+                0.08
+              ]
+            },
+            "schema": {
+              "actorType": "identifier",
+              "relationType": "identifier",
+              "membership": {
+                "field": "trust|coverage|contributions",
+                "operator": "gte|lte",
+                "threshold": "number"
+              },
+              "state": [
+                {
+                  "name": "identifier",
+                  "initial": "number 0..1",
+                  "update": "expression"
+                }
+              ],
+              "effects": {
+                "acceptance": "expression",
+                "success": "expression",
+                "effort": "expression"
+              }
+            }
+          },
+          "challenge": {
+            "assumption": "Society's structure is fully explained by individuals and formal institutions.",
+            "missingMechanism": "Dynamic collective actors with persistent state and evolving membership.",
+            "alternativeQuestion": "How do persistent collective actors with dynamic membership impact societal outcomes?"
+          },
+          "instruction": "Express the proposed structural mechanism using the supplied schema. Return exactly {actorType,relationType,membership,state,effects}. membership threshold is numeric; state update and effects are numeric constants, reference strings, or prefix expressions like [\"add\",\"memory\",[\"mul\",0.1,\"size\"]]. State names must not duplicate context names. size is member fraction. All state is clipped to 0..1. Effects are additive bounded modifiers of recruitment probability, success probability and labor effort. No extra keys or code. Produce a persistent state and actual causal coupling, not a constant parameter change."
+        },
+        "result": {
+          "actorType": "CollectiveActor",
+          "relationType": "membership",
+          "membership": {
+            "field": "trust",
+            "operator": "gte",
+            "threshold": 0.5
+          },
+          "state": [
+            {
+              "name": "memory",
+              "initial": 0,
+              "update": "[\"add\",\"memory\",[\"mul\",0.1,\"size\"]]"
+            }
+          ],
+          "effects": {
+            "acceptance": "[\"mul\",\"mean_trust\",[\"max\",0,\"[\"add\",-0.1,\"memory\"]\"]]",
+            "success": "[\"mul\",\"mean_trust\",[\"max\",0,\"[\"add\",0.1,\"memory\"]\"]]",
+            "effort": "[\"mul\",\"mean_trust\",[\"max\",0,\"[\"add\",0.05,\"memory\"]\"]]"
+          }
+        }
+      },
+      "previous": "104494b1ed1a163f1476980156f7a59c07a2fe760d1b3df18792c75737955b88",
+      "digest": "70f40b3fce1662fa84732a5e6dd6e4e10658abe744a9ec18e69d2d6e633e2370"
+    },
+    {
+      "index": 3,
+      "type": "FAILED",
+      "data": {
+        "error": "Error: Invalid actor/relation identifiers"
+      },
+      "previous": "70f40b3fce1662fa84732a5e6dd6e4e10658abe744a9ec18e69d2d6e633e2370",
+      "digest": "3d93060e7f24498432d4b785d0a18de9cf568753897a775690079c2c93e895f9"
+    }
+  ],
+  "externalValidation": "NOT_PERFORMED",
+  "digest": "5133d6c4a2dead558ae839967424de4543921427f22077020360bef39ddc04ca"
+}

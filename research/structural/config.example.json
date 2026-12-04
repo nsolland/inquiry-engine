@@ -1,0 +1,1 @@
+{"adapterModule":"research/structural/society.mjs","source":"/path/to/exact-samfunn-0-v3.html","question":"What important form of social organization is absent from a society of individual citizens and formal institutions? Challenge the world model without prescribing a desired outcome.","seedSets":[{"discovery":[97001,97002],"holdout":[98001,98002]}],"maxRuns":12}

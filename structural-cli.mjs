@@ -1,0 +1,7 @@
+#!/usr/bin/env node
+import {readFile,mkdir,writeFile,appendFile} from 'node:fs/promises';
+import {resolve,join} from 'node:path';import {pathToFileURL} from 'node:url';
+import {makeModel} from './engine.mjs';import {runStructuralInquiry} from './structural-inquiry.mjs';
+const [config,out]=process.argv.slice(2);if(!config||!out)throw Error('Usage: inquiry-structural config.json new-output-dir');
+const cfg=JSON.parse(await readFile(config,'utf8'));if(typeof cfg.adapterModule!=='string'||!cfg.adapterModule.endsWith('.mjs'))throw Error('Trusted local adapter module required');const {adapter}=await import(pathToFileURL(resolve(cfg.adapterModule)));const a=await adapter(cfg.source);const modelId=process.env.INQUIRY_MODEL,execute=makeModel({baseUrl:process.env.INQUIRY_BASE_URL,apiKey:process.env.INQUIRY_API_KEY,model:modelId,maxTokens:4096});
+await mkdir(out,{mode:0o700});const p=join(out,'events.jsonl');await writeFile(p,'',{flag:'wx',mode:0o600});const r=await runStructuralInquiry({question:cfg.question,adapter:a,execute,modelId,seedSets:cfg.seedSets,maxRuns:cfg.maxRuns,onEvent:async e=>{await appendFile(p,JSON.stringify(e)+'\n');if(e.type!=='MODEL_RESPONSE')console.log(e.type,JSON.stringify(e.type==='SIMULATION'?{seed:e.data.seed,mode:e.data.mode}:e.data));}});await writeFile(join(out,'run.json'),JSON.stringify(r,null,2)+'\n',{flag:'wx',mode:0o600});console.log(JSON.stringify({status:r.status,runs:r.runs,calls:r.calls,rounds:r.rounds.length,digest:r.digest}));if(r.status!=='COMPLETED')process.exitCode=1;
