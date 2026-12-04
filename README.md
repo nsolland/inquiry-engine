@@ -116,3 +116,5 @@ node inverse-cli.mjs config.json new-output-directory
 See `research/inverse/config.example.json`. The current inverse constructor generates single-hook ablations from observed metric families using the society adapter's declared hooks. No invented probabilities or utility are assigned to untested alternatives. This is functional inversion, not a mathematical inverse of EVSI. Keep simulator findings and external evidence separate.
 
 - [Functional inverse pilot results](research/inverse/RESULTS.md) — observation-derived alternatives and matched followup menus.
+
+- [Controlled inversion study](research/inverse-controlled/RESULTS.md) — same-family controls and factorial mechanism discrimination.

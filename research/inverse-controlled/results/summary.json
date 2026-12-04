@@ -1,0 +1,1163 @@
+{
+  "campaigns": 4,
+  "eligible": 3,
+  "runs": 224,
+  "metrics": {
+    "output:late": {
+      "inverse": 44.59099124625078,
+      "prior": 44.59099124625078,
+      "blind": 30.131569032470605,
+      "fullMenu": 44.59099124625078,
+      "winsVsPrior": 0,
+      "tiesVsPrior": 3,
+      "winsVsBlind": 2,
+      "tiesVsBlind": 0
+    },
+    "treasury:late": {
+      "inverse": 12.706574485938317,
+      "prior": 12.706574485938317,
+      "blind": 12.05177742627936,
+      "fullMenu": 12.706574485938317,
+      "winsVsPrior": 0,
+      "tiesVsPrior": 3,
+      "winsVsBlind": 1,
+      "tiesVsBlind": 0
+    },
+    "blocked:late": {
+      "inverse": 0,
+      "prior": 0,
+      "blind": 0,
+      "fullMenu": 0,
+      "winsVsPrior": 0,
+      "tiesVsPrior": 3,
+      "winsVsBlind": 0,
+      "tiesVsBlind": 3
+    },
+    "coverage:late": {
+      "inverse": 0.00016561661768425365,
+      "prior": -0.00006977763988637154,
+      "blind": 0.00008715186516071193,
+      "fullMenu": 0.00016561661768425365,
+      "winsVsPrior": 1,
+      "tiesVsPrior": 0,
+      "winsVsBlind": 1,
+      "tiesVsBlind": 0
+    }
+  },
+  "diagnostics": [
+    {
+      "id": "C1",
+      "metric": "treasury:late",
+      "inverse": 3.5178642950086214,
+      "prior": 3.5178642950086214,
+      "blind": 4.626088269506984,
+      "fullMenu": 3.5178642950086214
+    },
+    {
+      "id": "C2",
+      "metric": "treasury:early",
+      "inverse": 2.6145580636964496,
+      "prior": 2.6145580636964496,
+      "blind": 1.8421753261612694,
+      "fullMenu": 2.6145580636964496
+    },
+    {
+      "id": "C3",
+      "metric": "projectSuccess:early",
+      "inverse": 0.1499999999999999,
+      "prior": 0.03333333333333336,
+      "blind": 0.11111111111111105,
+      "fullMenu": 0.1499999999999999
+    }
+  ],
+  "all": [
+    {
+      "id": "C1",
+      "runs": 56,
+      "selected": [
+        "effort",
+        "success"
+      ],
+      "sourceMetric": "treasury:late",
+      "sourceEffect": 12.131996239343835,
+      "decisions": {
+        "output:late": {
+          "inverse": {
+            "menu": [
+              "effort",
+              "success"
+            ],
+            "choice": "effort",
+            "holdout": -11.638820251070683
+          },
+          "prior": {
+            "menu": [
+              "effort",
+              "acceptance"
+            ],
+            "choice": "effort",
+            "holdout": -11.638820251070683
+          },
+          "blind": [
+            {
+              "menu": [
+                "effort",
+                "acceptance"
+              ],
+              "choice": "effort",
+              "holdout": -11.638820251070683
+            },
+            {
+              "menu": [
+                "effort",
+                "success"
+              ],
+              "choice": "effort",
+              "holdout": -11.638820251070683
+            },
+            {
+              "menu": [
+                "acceptance",
+                "success"
+              ],
+              "choice": "retain",
+              "holdout": 0
+            }
+          ],
+          "blindMean": -7.759213500713789,
+          "fullMenu": {
+            "menu": [
+              "effort",
+              "acceptance",
+              "success"
+            ],
+            "choice": "effort",
+            "holdout": -11.638820251070683
+          }
+        },
+        "treasury:late": {
+          "inverse": {
+            "menu": [
+              "effort",
+              "success"
+            ],
+            "choice": "effort",
+            "holdout": 14.252557600975479
+          },
+          "prior": {
+            "menu": [
+              "effort",
+              "acceptance"
+            ],
+            "choice": "effort",
+            "holdout": 14.252557600975479
+          },
+          "blind": [
+            {
+              "menu": [
+                "effort",
+                "acceptance"
+              ],
+              "choice": "effort",
+              "holdout": 14.252557600975479
+            },
+            {
+              "menu": [
+                "effort",
+                "success"
+              ],
+              "choice": "effort",
+              "holdout": 14.252557600975479
+            },
+            {
+              "menu": [
+                "acceptance",
+                "success"
+              ],
+              "choice": "success",
+              "holdout": 20.563201289390765
+            }
+          ],
+          "blindMean": 16.356105497113905,
+          "fullMenu": {
+            "menu": [
+              "effort",
+              "acceptance",
+              "success"
+            ],
+            "choice": "effort",
+            "holdout": 14.252557600975479
+          }
+        },
+        "blocked:late": {
+          "inverse": {
+            "menu": [
+              "effort",
+              "success"
+            ],
+            "choice": "retain",
+            "holdout": 0
+          },
+          "prior": {
+            "menu": [
+              "effort",
+              "acceptance"
+            ],
+            "choice": "retain",
+            "holdout": 0
+          },
+          "blind": [
+            {
+              "menu": [
+                "effort",
+                "acceptance"
+              ],
+              "choice": "retain",
+              "holdout": 0
+            },
+            {
+              "menu": [
+                "effort",
+                "success"
+              ],
+              "choice": "retain",
+              "holdout": 0
+            },
+            {
+              "menu": [
+                "acceptance",
+                "success"
+              ],
+              "choice": "retain",
+              "holdout": 0
+            }
+          ],
+          "blindMean": 0,
+          "fullMenu": {
+            "menu": [
+              "effort",
+              "acceptance",
+              "success"
+            ],
+            "choice": "retain",
+            "holdout": 0
+          }
+        },
+        "coverage:late": {
+          "inverse": {
+            "menu": [
+              "effort",
+              "success"
+            ],
+            "choice": "success",
+            "holdout": -0.0003193343346546973
+          },
+          "prior": {
+            "menu": [
+              "effort",
+              "acceptance"
+            ],
+            "choice": "acceptance",
+            "holdout": -0.00020933291965911463
+          },
+          "blind": [
+            {
+              "menu": [
+                "effort",
+                "acceptance"
+              ],
+              "choice": "acceptance",
+              "holdout": -0.00020933291965911463
+            },
+            {
+              "menu": [
+                "effort",
+                "success"
+              ],
+              "choice": "success",
+              "holdout": -0.0003193343346546973
+            },
+            {
+              "menu": [
+                "acceptance",
+                "success"
+              ],
+              "choice": "success",
+              "holdout": -0.0003193343346546973
+            }
+          ],
+          "blindMean": -0.0002826671963228364,
+          "fullMenu": {
+            "menu": [
+              "effort",
+              "acceptance",
+              "success"
+            ],
+            "choice": "success",
+            "holdout": -0.0003193343346546973
+          }
+        }
+      },
+      "diagnostic": {
+        "metric": "treasury:late",
+        "inverse": {
+          "menu": [
+            "effort",
+            "success"
+          ],
+          "choice": "effort",
+          "discovery": -11.541857861308776,
+          "holdout": -3.5178642950086214,
+          "directionalHoldout": 3.5178642950086214
+        },
+        "prior": {
+          "menu": [
+            "effort",
+            "acceptance"
+          ],
+          "choice": "effort",
+          "discovery": -11.541857861308776,
+          "holdout": -3.5178642950086214,
+          "directionalHoldout": 3.5178642950086214
+        },
+        "blind": [
+          {
+            "menu": [
+              "effort",
+              "acceptance"
+            ],
+            "choice": "effort",
+            "discovery": -11.541857861308776,
+            "holdout": -3.5178642950086214,
+            "directionalHoldout": 3.5178642950086214
+          },
+          {
+            "menu": [
+              "effort",
+              "success"
+            ],
+            "choice": "effort",
+            "discovery": -11.541857861308776,
+            "holdout": -3.5178642950086214,
+            "directionalHoldout": 3.5178642950086214
+          },
+          {
+            "menu": [
+              "acceptance",
+              "success"
+            ],
+            "choice": "success",
+            "discovery": -8.983335521351895,
+            "holdout": -6.84253621850371,
+            "directionalHoldout": 6.84253621850371
+          }
+        ],
+        "blindMean": 4.626088269506984,
+        "fullMenu": {
+          "menu": [
+            "effort",
+            "acceptance",
+            "success"
+          ],
+          "choice": "effort",
+          "discovery": -11.541857861308776,
+          "holdout": -3.5178642950086214,
+          "directionalHoldout": 3.5178642950086214
+        }
+      },
+      "receiptDigest": "ff61dd5f49944b3e8f57a50907ea3a4684b48b785f2eb8b6b67f3842671b0b23"
+    },
+    {
+      "id": "C2",
+      "runs": 56,
+      "selected": [
+        "effort",
+        "success"
+      ],
+      "sourceMetric": "treasury:early",
+      "sourceEffect": 2.1879140870079254,
+      "decisions": {
+        "output:late": {
+          "inverse": {
+            "menu": [
+              "effort",
+              "success"
+            ],
+            "choice": "effort",
+            "holdout": 82.28272417356645
+          },
+          "prior": {
+            "menu": [
+              "effort",
+              "acceptance"
+            ],
+            "choice": "effort",
+            "holdout": 82.28272417356645
+          },
+          "blind": [
+            {
+              "menu": [
+                "effort",
+                "acceptance"
+              ],
+              "choice": "effort",
+              "holdout": 82.28272417356645
+            },
+            {
+              "menu": [
+                "effort",
+                "success"
+              ],
+              "choice": "effort",
+              "holdout": 82.28272417356645
+            },
+            {
+              "menu": [
+                "acceptance",
+                "success"
+              ],
+              "choice": "retain",
+              "holdout": 0
+            }
+          ],
+          "blindMean": 54.8551494490443,
+          "fullMenu": {
+            "menu": [
+              "effort",
+              "acceptance",
+              "success"
+            ],
+            "choice": "effort",
+            "holdout": 82.28272417356645
+          }
+        },
+        "treasury:late": {
+          "inverse": {
+            "menu": [
+              "effort",
+              "success"
+            ],
+            "choice": "effort",
+            "holdout": 16.432331434124688
+          },
+          "prior": {
+            "menu": [
+              "effort",
+              "acceptance"
+            ],
+            "choice": "effort",
+            "holdout": 16.432331434124688
+          },
+          "blind": [
+            {
+              "menu": [
+                "effort",
+                "acceptance"
+              ],
+              "choice": "effort",
+              "holdout": 16.432331434124688
+            },
+            {
+              "menu": [
+                "effort",
+                "success"
+              ],
+              "choice": "effort",
+              "holdout": 16.432331434124688
+            },
+            {
+              "menu": [
+                "acceptance",
+                "success"
+              ],
+              "choice": "acceptance",
+              "holdout": 1.7160100395103655
+            }
+          ],
+          "blindMean": 11.526890969253246,
+          "fullMenu": {
+            "menu": [
+              "effort",
+              "acceptance",
+              "success"
+            ],
+            "choice": "effort",
+            "holdout": 16.432331434124688
+          }
+        },
+        "blocked:late": {
+          "inverse": {
+            "menu": [
+              "effort",
+              "success"
+            ],
+            "choice": "retain",
+            "holdout": 0
+          },
+          "prior": {
+            "menu": [
+              "effort",
+              "acceptance"
+            ],
+            "choice": "retain",
+            "holdout": 0
+          },
+          "blind": [
+            {
+              "menu": [
+                "effort",
+                "acceptance"
+              ],
+              "choice": "retain",
+              "holdout": 0
+            },
+            {
+              "menu": [
+                "effort",
+                "success"
+              ],
+              "choice": "retain",
+              "holdout": 0
+            },
+            {
+              "menu": [
+                "acceptance",
+                "success"
+              ],
+              "choice": "retain",
+              "holdout": 0
+            }
+          ],
+          "blindMean": 0,
+          "fullMenu": {
+            "menu": [
+              "effort",
+              "acceptance",
+              "success"
+            ],
+            "choice": "retain",
+            "holdout": 0
+          }
+        },
+        "coverage:late": {
+          "inverse": {
+            "menu": [
+              "effort",
+              "success"
+            ],
+            "choice": "success",
+            "holdout": -0.000387759990376287
+          },
+          "prior": {
+            "menu": [
+              "effort",
+              "acceptance"
+            ],
+            "choice": "retain",
+            "holdout": 0
+          },
+          "blind": [
+            {
+              "menu": [
+                "effort",
+                "acceptance"
+              ],
+              "choice": "retain",
+              "holdout": 0
+            },
+            {
+              "menu": [
+                "effort",
+                "success"
+              ],
+              "choice": "success",
+              "holdout": -0.000387759990376287
+            },
+            {
+              "menu": [
+                "acceptance",
+                "success"
+              ],
+              "choice": "success",
+              "holdout": -0.000387759990376287
+            }
+          ],
+          "blindMean": -0.000258506660250858,
+          "fullMenu": {
+            "menu": [
+              "effort",
+              "acceptance",
+              "success"
+            ],
+            "choice": "success",
+            "holdout": -0.000387759990376287
+          }
+        }
+      },
+      "diagnostic": {
+        "metric": "treasury:early",
+        "inverse": {
+          "menu": [
+            "effort",
+            "success"
+          ],
+          "choice": "effort",
+          "discovery": -1.701544870582893,
+          "holdout": -2.6145580636964496,
+          "directionalHoldout": 2.6145580636964496
+        },
+        "prior": {
+          "menu": [
+            "effort",
+            "acceptance"
+          ],
+          "choice": "effort",
+          "discovery": -1.701544870582893,
+          "holdout": -2.6145580636964496,
+          "directionalHoldout": 2.6145580636964496
+        },
+        "blind": [
+          {
+            "menu": [
+              "effort",
+              "acceptance"
+            ],
+            "choice": "effort",
+            "discovery": -1.701544870582893,
+            "holdout": -2.6145580636964496,
+            "directionalHoldout": 2.6145580636964496
+          },
+          {
+            "menu": [
+              "effort",
+              "success"
+            ],
+            "choice": "effort",
+            "discovery": -1.701544870582893,
+            "holdout": -2.6145580636964496,
+            "directionalHoldout": 2.6145580636964496
+          },
+          {
+            "menu": [
+              "acceptance",
+              "success"
+            ],
+            "choice": "acceptance",
+            "discovery": -0.812401011811744,
+            "holdout": -0.29740985109090917,
+            "directionalHoldout": 0.29740985109090917
+          }
+        ],
+        "blindMean": 1.8421753261612694,
+        "fullMenu": {
+          "menu": [
+            "effort",
+            "acceptance",
+            "success"
+          ],
+          "choice": "effort",
+          "discovery": -1.701544870582893,
+          "holdout": -2.6145580636964496,
+          "directionalHoldout": 2.6145580636964496
+        }
+      },
+      "receiptDigest": "4464ed8df2d6745d5b085a585eb6fc1c54d2a08cc64836fd20f5388292f15fdb"
+    },
+    {
+      "id": "C3",
+      "runs": 56,
+      "selected": [
+        "success",
+        "effort"
+      ],
+      "sourceMetric": "projectSuccess:early",
+      "sourceEffect": -0.09999999999999987,
+      "decisions": {
+        "output:late": {
+          "inverse": {
+            "menu": [
+              "success",
+              "effort"
+            ],
+            "choice": "effort",
+            "holdout": 63.12906981625656
+          },
+          "prior": {
+            "menu": [
+              "effort",
+              "acceptance"
+            ],
+            "choice": "effort",
+            "holdout": 63.12906981625656
+          },
+          "blind": [
+            {
+              "menu": [
+                "effort",
+                "acceptance"
+              ],
+              "choice": "effort",
+              "holdout": 63.12906981625656
+            },
+            {
+              "menu": [
+                "effort",
+                "success"
+              ],
+              "choice": "effort",
+              "holdout": 63.12906981625656
+            },
+            {
+              "menu": [
+                "acceptance",
+                "success"
+              ],
+              "choice": "acceptance",
+              "holdout": 3.6381738147307865
+            }
+          ],
+          "blindMean": 43.2987711490813,
+          "fullMenu": {
+            "menu": [
+              "effort",
+              "acceptance",
+              "success"
+            ],
+            "choice": "effort",
+            "holdout": 63.12906981625656
+          }
+        },
+        "treasury:late": {
+          "inverse": {
+            "menu": [
+              "success",
+              "effort"
+            ],
+            "choice": "effort",
+            "holdout": 7.434834422714782
+          },
+          "prior": {
+            "menu": [
+              "effort",
+              "acceptance"
+            ],
+            "choice": "effort",
+            "holdout": 7.434834422714782
+          },
+          "blind": [
+            {
+              "menu": [
+                "effort",
+                "acceptance"
+              ],
+              "choice": "effort",
+              "holdout": 7.434834422714782
+            },
+            {
+              "menu": [
+                "effort",
+                "success"
+              ],
+              "choice": "effort",
+              "holdout": 7.434834422714782
+            },
+            {
+              "menu": [
+                "acceptance",
+                "success"
+              ],
+              "choice": "success",
+              "holdout": 9.947338591983225
+            }
+          ],
+          "blindMean": 8.27233581247093,
+          "fullMenu": {
+            "menu": [
+              "effort",
+              "acceptance",
+              "success"
+            ],
+            "choice": "effort",
+            "holdout": 7.434834422714782
+          }
+        },
+        "blocked:late": {
+          "inverse": {
+            "menu": [
+              "success",
+              "effort"
+            ],
+            "choice": "retain",
+            "holdout": 0
+          },
+          "prior": {
+            "menu": [
+              "effort",
+              "acceptance"
+            ],
+            "choice": "retain",
+            "holdout": 0
+          },
+          "blind": [
+            {
+              "menu": [
+                "effort",
+                "acceptance"
+              ],
+              "choice": "retain",
+              "holdout": 0
+            },
+            {
+              "menu": [
+                "effort",
+                "success"
+              ],
+              "choice": "retain",
+              "holdout": 0
+            },
+            {
+              "menu": [
+                "acceptance",
+                "success"
+              ],
+              "choice": "retain",
+              "holdout": 0
+            }
+          ],
+          "blindMean": 0,
+          "fullMenu": {
+            "menu": [
+              "effort",
+              "acceptance",
+              "success"
+            ],
+            "choice": "retain",
+            "holdout": 0
+          }
+        },
+        "coverage:late": {
+          "inverse": {
+            "menu": [
+              "success",
+              "effort"
+            ],
+            "choice": "success",
+            "holdout": 0.0012039441780837452
+          },
+          "prior": {
+            "menu": [
+              "effort",
+              "acceptance"
+            ],
+            "choice": "retain",
+            "holdout": 0
+          },
+          "blind": [
+            {
+              "menu": [
+                "effort",
+                "acceptance"
+              ],
+              "choice": "retain",
+              "holdout": 0
+            },
+            {
+              "menu": [
+                "effort",
+                "success"
+              ],
+              "choice": "success",
+              "holdout": 0.0012039441780837452
+            },
+            {
+              "menu": [
+                "acceptance",
+                "success"
+              ],
+              "choice": "success",
+              "holdout": 0.0012039441780837452
+            }
+          ],
+          "blindMean": 0.0008026294520558302,
+          "fullMenu": {
+            "menu": [
+              "effort",
+              "acceptance",
+              "success"
+            ],
+            "choice": "success",
+            "holdout": 0.0012039441780837452
+          }
+        }
+      },
+      "diagnostic": {
+        "metric": "projectSuccess:early",
+        "inverse": {
+          "menu": [
+            "success",
+            "effort"
+          ],
+          "choice": "success",
+          "discovery": 0.06666666666666672,
+          "holdout": 0.1499999999999999,
+          "directionalHoldout": 0.1499999999999999
+        },
+        "prior": {
+          "menu": [
+            "effort",
+            "acceptance"
+          ],
+          "choice": "acceptance",
+          "discovery": 0.04999999999999997,
+          "holdout": 0.03333333333333336,
+          "directionalHoldout": 0.03333333333333336
+        },
+        "blind": [
+          {
+            "menu": [
+              "effort",
+              "acceptance"
+            ],
+            "choice": "acceptance",
+            "discovery": 0.04999999999999997,
+            "holdout": 0.03333333333333336,
+            "directionalHoldout": 0.03333333333333336
+          },
+          {
+            "menu": [
+              "effort",
+              "success"
+            ],
+            "choice": "success",
+            "discovery": 0.06666666666666672,
+            "holdout": 0.1499999999999999,
+            "directionalHoldout": 0.1499999999999999
+          },
+          {
+            "menu": [
+              "acceptance",
+              "success"
+            ],
+            "choice": "success",
+            "discovery": 0.06666666666666672,
+            "holdout": 0.1499999999999999,
+            "directionalHoldout": 0.1499999999999999
+          }
+        ],
+        "blindMean": 0.11111111111111105,
+        "fullMenu": {
+          "menu": [
+            "effort",
+            "acceptance",
+            "success"
+          ],
+          "choice": "success",
+          "discovery": 0.06666666666666672,
+          "holdout": 0.1499999999999999,
+          "directionalHoldout": 0.1499999999999999
+        }
+      },
+      "receiptDigest": "4eff7111b51540f1d58ba95bf247529a8759fb724dabf29d8f4ed8d4d757a236"
+    },
+    {
+      "id": "C4",
+      "runs": 56,
+      "selected": [],
+      "sourceMetric": null,
+      "sourceEffect": null,
+      "decisions": {
+        "output:late": {
+          "inverse": null,
+          "prior": {
+            "menu": [
+              "effort",
+              "acceptance"
+            ],
+            "choice": "effort",
+            "holdout": 14.33614618898082
+          },
+          "blind": [
+            {
+              "menu": [
+                "effort",
+                "acceptance"
+              ],
+              "choice": "effort",
+              "holdout": 14.33614618898082
+            },
+            {
+              "menu": [
+                "effort",
+                "success"
+              ],
+              "choice": "effort",
+              "holdout": 14.33614618898082
+            },
+            {
+              "menu": [
+                "acceptance",
+                "success"
+              ],
+              "choice": "retain",
+              "holdout": 0
+            }
+          ],
+          "blindMean": 9.55743079265388,
+          "fullMenu": {
+            "menu": [
+              "effort",
+              "acceptance",
+              "success"
+            ],
+            "choice": "effort",
+            "holdout": 14.33614618898082
+          }
+        },
+        "treasury:late": {
+          "inverse": null,
+          "prior": {
+            "menu": [
+              "effort",
+              "acceptance"
+            ],
+            "choice": "effort",
+            "holdout": 14.97056998425569
+          },
+          "blind": [
+            {
+              "menu": [
+                "effort",
+                "acceptance"
+              ],
+              "choice": "effort",
+              "holdout": 14.97056998425569
+            },
+            {
+              "menu": [
+                "effort",
+                "success"
+              ],
+              "choice": "effort",
+              "holdout": 14.97056998425569
+            },
+            {
+              "menu": [
+                "acceptance",
+                "success"
+              ],
+              "choice": "retain",
+              "holdout": 0
+            }
+          ],
+          "blindMean": 9.980379989503794,
+          "fullMenu": {
+            "menu": [
+              "effort",
+              "acceptance",
+              "success"
+            ],
+            "choice": "effort",
+            "holdout": 14.97056998425569
+          }
+        },
+        "blocked:late": {
+          "inverse": null,
+          "prior": {
+            "menu": [
+              "effort",
+              "acceptance"
+            ],
+            "choice": "effort",
+            "holdout": 0
+          },
+          "blind": [
+            {
+              "menu": [
+                "effort",
+                "acceptance"
+              ],
+              "choice": "effort",
+              "holdout": 0
+            },
+            {
+              "menu": [
+                "effort",
+                "success"
+              ],
+              "choice": "effort",
+              "holdout": 0
+            },
+            {
+              "menu": [
+                "acceptance",
+                "success"
+              ],
+              "choice": "retain",
+              "holdout": 0
+            }
+          ],
+          "blindMean": 0,
+          "fullMenu": {
+            "menu": [
+              "effort",
+              "acceptance",
+              "success"
+            ],
+            "choice": "effort",
+            "holdout": 0
+          }
+        },
+        "coverage:late": {
+          "inverse": null,
+          "prior": {
+            "menu": [
+              "effort",
+              "acceptance"
+            ],
+            "choice": "acceptance",
+            "holdout": 0.0005290238775744749
+          },
+          "blind": [
+            {
+              "menu": [
+                "effort",
+                "acceptance"
+              ],
+              "choice": "acceptance",
+              "holdout": 0.0005290238775744749
+            },
+            {
+              "menu": [
+                "effort",
+                "success"
+              ],
+              "choice": "success",
+              "holdout": 0.00023002563574351745
+            },
+            {
+              "menu": [
+                "acceptance",
+                "success"
+              ],
+              "choice": "success",
+              "holdout": 0.00023002563574351745
+            }
+          ],
+          "blindMean": 0.00032969171635383656,
+          "fullMenu": {
+            "menu": [
+              "effort",
+              "acceptance",
+              "success"
+            ],
+            "choice": "success",
+            "holdout": 0.00023002563574351745
+          }
+        }
+      },
+      "diagnostic": null,
+      "receiptDigest": "ef67b531ef1fdf7b8e193f89b0f6d2a340b11cc5327170c632a022cb6efdeb75"
+    }
+  ],
+  "digest": "0fa988801180ac22dff2ed3e2c1984ebff34f0acb299947c856dd2f3607bf88c"
+}
