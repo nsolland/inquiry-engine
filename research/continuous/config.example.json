@@ -1,0 +1,1 @@
+{"adapterModule":"research/structural/society.mjs","source":"/path/to/exact-samfunn-0-v3.html","structuralReceipt":"/path/to/STRUCT-02/run.json","policy":"adaptive","seedSets":[{"discovery":[150001,150002],"holdout":[160001,160002]},{"discovery":[150003,150004],"holdout":[160003,160004]},{"discovery":[150005,150006],"holdout":[160005,160006]}],"maxRuns":32}
